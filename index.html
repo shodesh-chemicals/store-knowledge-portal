@@ -3,9 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Store Knowledge Hub | ইন্ডাস্ট্রিয়াল স্টোর ম্যানেজমেন্ট ও ইনভেন্টরি পোর্টাল</title>
+  <title>Store Knowledge Hub Pro | ইন্ডাস্ট্রিয়াল স্টোর, ইনভেন্টরি ও সাপ্লাই চেইন পোর্টাল</title>
   
-  <!-- Google Fonts for Bengali & English Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -18,37 +17,33 @@
   <style>
     :root {
       --primary: #0f4c81;
-      --primary-dark: #0a355c;
+      --primary-dark: #092d4d;
       --primary-light: #e6f0fa;
       --accent: #0d9488;
       --accent-light: #ccfbf1;
-      --bg-body: #f4f7fa;
+      --warning-bg: #fffbeb;
+      --warning-border: #f59e0b;
+      --bg-body: #f1f5f9;
       --bg-card: #ffffff;
       --text-main: #1e293b;
       --text-muted: #475569;
       --border: #cbd5e1;
-      --shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.07);
       --radius: 10px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Hind Siliguri', 'Inter', sans-serif;
       background-color: var(--bg-body);
       color: var(--text-main);
-      line-height: 1.65;
+      line-height: 1.7;
     }
 
-    .en {
-      font-family: 'Inter', sans-serif;
-    }
+    .en { font-family: 'Inter', sans-serif; }
 
-    /* Header & Top Navigation */
+    /* Header */
     header {
       background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       color: #ffffff;
@@ -56,11 +51,11 @@
       position: sticky;
       top: 0;
       z-index: 1000;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.18);
     }
 
     .header-container {
-      max-width: 1280px;
+      max-width: 1320px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -69,36 +64,25 @@
       gap: 1rem;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; }
 
     .brand-icon {
       background: rgba(255,255,255,0.18);
-      padding: 0.5rem 0.75rem;
+      padding: 0.5rem 0.8rem;
       border-radius: 8px;
       font-weight: 700;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       letter-spacing: 0.5px;
+      border: 1px solid rgba(255,255,255,0.25);
     }
 
-    .brand-text h1 {
-      font-size: 1.35rem;
-      font-weight: 700;
-      line-height: 1.2;
-    }
-
-    .brand-text p {
-      font-size: 0.85rem;
-      opacity: 0.88;
-    }
+    .brand-text h1 { font-size: 1.32rem; font-weight: 700; line-height: 1.2; }
+    .brand-text p { font-size: 0.84rem; opacity: 0.9; }
 
     .search-box {
       position: relative;
       flex: 1;
-      max-width: 380px;
+      max-width: 400px;
       min-width: 240px;
     }
 
@@ -108,9 +92,9 @@
       border-radius: 99px;
       border: none;
       outline: none;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-family: inherit;
-      background: rgba(255,255,255,0.95);
+      background: rgba(255,255,255,0.96);
       color: var(--text-main);
     }
 
@@ -125,14 +109,14 @@
 
     .search-results-dropdown {
       position: absolute;
-      top: 110%;
+      top: 112%;
       left: 0;
       right: 0;
       background: #fff;
       color: var(--text-main);
       border-radius: 8px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-      max-height: 320px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.18);
+      max-height: 350px;
       overflow-y: auto;
       display: none;
       z-index: 1200;
@@ -143,25 +127,13 @@
       padding: 0.65rem 1rem;
       border-bottom: 1px solid #f1f5f9;
       cursor: pointer;
-      transition: background 0.15s;
     }
 
-    .search-result-item:hover {
-      background: var(--primary-light);
-    }
+    .search-result-item:hover { background: var(--primary-light); }
+    .search-result-item strong { display: block; color: var(--primary); font-size: 0.94rem; }
+    .search-result-item span { font-size: 0.8rem; color: var(--text-muted); }
 
-    .search-result-item strong {
-      display: block;
-      color: var(--primary);
-      font-size: 0.95rem;
-    }
-
-    .search-result-item span {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    /* Main Tabs Bar */
+    /* Main Navigation */
     nav.main-nav {
       background: #ffffff;
       border-bottom: 1px solid var(--border);
@@ -170,18 +142,18 @@
     }
 
     .nav-container {
-      max-width: 1280px;
+      max-width: 1320px;
       margin: 0 auto;
       display: flex;
       padding: 0 1rem;
-      gap: 0.25rem;
+      gap: 0.2rem;
     }
 
     .main-tab-btn {
       background: transparent;
       border: none;
-      padding: 0.9rem 1.15rem;
-      font-size: 0.98rem;
+      padding: 0.88rem 1.05rem;
+      font-size: 0.95rem;
       font-weight: 600;
       color: var(--text-muted);
       cursor: pointer;
@@ -190,20 +162,16 @@
       font-family: inherit;
     }
 
-    .main-tab-btn:hover {
-      color: var(--primary);
-      background: #f8fafc;
-    }
-
+    .main-tab-btn:hover { color: var(--primary); background: #f8fafc; }
     .main-tab-btn.active {
       color: var(--primary);
       border-bottom-color: var(--primary);
       background: var(--primary-light);
     }
 
-    /* Main Container */
+    /* Main Layout */
     main {
-      max-width: 1280px;
+      max-width: 1320px;
       margin: 1.5rem auto;
       padding: 0 1.25rem;
       min-height: 75vh;
@@ -214,7 +182,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 0.5rem;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.15rem;
       padding-bottom: 0.75rem;
       border-bottom: 1px solid var(--border);
     }
@@ -222,9 +190,9 @@
     .sub-tab-btn {
       background: #ffffff;
       border: 1px solid var(--border);
-      padding: 0.55rem 1.1rem;
+      padding: 0.52rem 1.05rem;
       border-radius: 8px;
-      font-size: 0.95rem;
+      font-size: 0.93rem;
       font-weight: 600;
       color: var(--text-main);
       cursor: pointer;
@@ -232,18 +200,14 @@
       font-family: inherit;
     }
 
-    .sub-tab-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
+    .sub-tab-btn:hover { border-color: var(--primary); color: var(--primary); }
     .sub-tab-btn.active {
       background: var(--primary);
       color: #ffffff;
       border-color: var(--primary);
     }
 
-    /* Up-Tabs / Level-3 Pills */
+    /* Up-Tabs (Level 3) */
     .up-tabs-bar {
       display: flex;
       flex-wrap: wrap;
@@ -261,7 +225,7 @@
       border: none;
       padding: 0.45rem 0.95rem;
       border-radius: 6px;
-      font-size: 0.9rem;
+      font-size: 0.89rem;
       font-weight: 600;
       color: var(--text-muted);
       cursor: pointer;
@@ -272,14 +236,14 @@
     .up-tab-btn.active {
       background: #ffffff;
       color: var(--primary-dark);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.14);
     }
 
-    /* Cards & Content Styling */
+    /* Cards & Typography */
     .card {
       background: var(--bg-card);
       border-radius: var(--radius);
-      padding: 1.5rem;
+      padding: 1.6rem;
       box-shadow: var(--shadow);
       border: 1px solid #e2e8f0;
       margin-bottom: 1.5rem;
@@ -287,8 +251,8 @@
 
     .card h2 {
       color: var(--primary-dark);
-      font-size: 1.4rem;
-      margin-bottom: 0.75rem;
+      font-size: 1.42rem;
+      margin-bottom: 0.85rem;
       border-left: 4px solid var(--accent);
       padding-left: 0.75rem;
     }
@@ -296,7 +260,23 @@
     .card h3 {
       color: var(--primary);
       font-size: 1.15rem;
-      margin: 1.1rem 0 0.5rem;
+      margin: 1.25rem 0 0.5rem;
+    }
+
+    .info-box {
+      background: #f0f9ff;
+      border-left: 4px solid var(--primary);
+      padding: 1rem 1.15rem;
+      border-radius: 6px;
+      margin: 0.9rem 0;
+    }
+
+    .warn-box {
+      background: var(--warning-bg);
+      border-left: 4px solid var(--warning-border);
+      padding: 1rem 1.15rem;
+      border-radius: 6px;
+      margin: 0.9rem 0;
     }
 
     .grid-cards {
@@ -321,27 +301,17 @@
       box-shadow: 0 8px 18px rgba(15, 76, 129, 0.12);
     }
 
-    .stat-card h4 {
-      color: var(--primary-dark);
-      font-size: 1.1rem;
-      margin-bottom: 0.35rem;
-    }
+    .stat-card h4 { color: var(--primary-dark); font-size: 1.08rem; margin-bottom: 0.35rem; }
+    .stat-card p { font-size: 0.9rem; color: var(--text-muted); }
 
-    .stat-card p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-
-    ul.clean-list {
-      padding-left: 1.35rem;
+    ul.clean-list, ol.clean-list {
+      padding-left: 1.4rem;
       margin: 0.5rem 0;
     }
 
-    ul.clean-list li {
-      margin-bottom: 0.45rem;
-    }
+    ul.clean-list li, ol.clean-list li { margin-bottom: 0.5rem; }
 
-    /* Flowchart Banner */
+    /* Flowchart */
     .flowchart {
       display: flex;
       flex-wrap: wrap;
@@ -349,7 +319,7 @@
       justify-content: center;
       gap: 0.5rem;
       background: var(--primary-light);
-      padding: 1.1rem;
+      padding: 1.15rem;
       border-radius: 8px;
       margin: 1rem 0;
       border: 1px dashed var(--primary);
@@ -362,37 +332,43 @@
       padding: 0.5rem 0.9rem;
       border-radius: 6px;
       font-weight: 600;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       text-align: center;
     }
 
-    .flow-arrow {
+    .flow-arrow { font-weight: 700; color: var(--accent); font-size: 1.2rem; }
+
+    /* Tables */
+    table.doc-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.85rem 0;
+      font-size: 0.9rem;
+    }
+
+    table.doc-table th, table.doc-table td {
+      border: 1px solid #475569;
+      padding: 0.52rem 0.65rem;
+      text-align: left;
+    }
+
+    table.doc-table th {
+      background: #e2e8f0;
+      color: #0f172a;
       font-weight: 700;
-      color: var(--accent);
-      font-size: 1.2rem;
     }
 
-    /* Interactive Glossary Pills */
-    .glossary-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 0.75rem;
-      margin-top: 0.75rem;
+    table.doc-table td[contenteditable="true"] {
+      background: #fffbeb;
+      outline: none;
     }
 
-    .glossary-item {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.85rem;
+    table.doc-table td[contenteditable="true"]:focus {
+      background: #fef3c7;
+      box-shadow: inset 0 0 0 2px var(--primary);
     }
 
-    .glossary-item strong {
-      color: var(--primary);
-      font-size: 1rem;
-    }
-
-    /* Interactive Report / Template Workspace */
+    /* Interactive Template Workspace */
     .template-toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -400,17 +376,13 @@
       justify-content: space-between;
       gap: 0.75rem;
       background: #f1f5f9;
-      padding: 0.85rem 1rem;
+      padding: 0.9rem 1rem;
       border-radius: 8px;
       margin-bottom: 1rem;
       border: 1px solid var(--border);
     }
 
-    .btn-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
     .btn {
       padding: 0.5rem 0.95rem;
@@ -432,7 +404,6 @@
     .btn-add { background: var(--primary); color: #fff; }
     .btn-reset { background: #64748b; color: #fff; }
 
-    /* Printable Sheet Area */
     .report-sheet {
       background: #ffffff;
       border: 1px solid #94a3b8;
@@ -460,23 +431,14 @@
 
     .meta-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 0.6rem;
       margin-bottom: 1rem;
       font-size: 0.9rem;
     }
 
-    .meta-field {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
-    .meta-field label {
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
+    .meta-field { display: flex; align-items: center; gap: 0.4rem; }
+    .meta-field label { font-weight: 600; white-space: nowrap; }
     .meta-field input {
       border: none;
       border-bottom: 1px dashed #64748b;
@@ -485,35 +447,6 @@
       font-size: 0.9rem;
       width: 100%;
       background: #f8fafc;
-    }
-
-    table.doc-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 0.75rem 0;
-      font-size: 0.9rem;
-    }
-
-    table.doc-table th, table.doc-table td {
-      border: 1px solid #475569;
-      padding: 0.5rem 0.6rem;
-      text-align: left;
-    }
-
-    table.doc-table th {
-      background: #e2e8f0;
-      color: #0f172a;
-      font-weight: 700;
-    }
-
-    table.doc-table td[contenteditable="true"] {
-      background: #fffbeb;
-      outline: none;
-    }
-
-    table.doc-table td[contenteditable="true"]:focus {
-      background: #fef3c7;
-      box-shadow: inset 0 0 0 2px var(--primary);
     }
 
     .sign-row {
@@ -531,13 +464,66 @@
       font-weight: 600;
     }
 
-    /* Quiz Section */
+    /* Calculator Grid */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+
+    .calc-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.2rem;
+    }
+
+    .calc-card h4 { color: var(--primary-dark); margin-bottom: 0.65rem; font-size: 1.08rem; }
+
+    .form-group { margin-bottom: 0.65rem; }
+    .form-group label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 0.2rem; }
+    .form-group input {
+      width: 100%;
+      padding: 0.45rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: inherit;
+    }
+
+    .calc-output {
+      margin-top: 0.85rem;
+      padding: 0.7rem;
+      background: var(--primary-light);
+      border-radius: 6px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-size: 0.95rem;
+    }
+
+    /* Glossary & Quiz */
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+
+    .glossary-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem;
+    }
+
+    .glossary-item strong { color: var(--primary); font-size: 0.98rem; }
+
     .quiz-box {
       background: #f8fafc;
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 1.1rem;
-      margin-top: 1.25rem;
+      padding: 1.15rem;
+      margin-top: 1rem;
     }
 
     .quiz-q {
@@ -546,20 +532,9 @@
       border-bottom: 1px dashed #cbd5e1;
     }
 
-    .quiz-options label {
-      display: block;
-      margin: 0.25rem 0;
-      cursor: pointer;
-      font-size: 0.92rem;
-    }
+    .quiz-options label { display: block; margin: 0.25rem 0; cursor: pointer; font-size: 0.92rem; }
+    .quiz-feedback { margin-top: 0.6rem; font-weight: 700; font-size: 0.95rem; }
 
-    .quiz-feedback {
-      margin-top: 0.5rem;
-      font-weight: 600;
-      font-size: 0.92rem;
-    }
-
-    /* Footer */
     footer {
       background: #0f172a;
       color: #cbd5e1;
@@ -568,10 +543,7 @@
       font-size: 0.88rem;
     }
 
-    .footer-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-    }
+    .footer-inner { max-width: 1320px; margin: 0 auto; }
 
     .disclaimer {
       background: rgba(255,255,255,0.06);
@@ -584,7 +556,7 @@
 
     @media (max-width: 640px) {
       .sign-row { grid-template-columns: 1fr; gap: 1.5rem; }
-      .brand-text h1 { font-size: 1.15rem; }
+      .brand-text h1 { font-size: 1.12rem; }
     }
   </style>
 </head>
@@ -593,15 +565,15 @@
 <header>
   <div class="header-container">
     <div class="brand">
-      <div class="brand-icon en">STORE A–Z</div>
+      <div class="brand-icon en">STORE PRO</div>
       <div class="brand-text">
-        <h1>স্টোর ম্যানেজমেন্ট ও ইনভেন্টরি নলেজ পোর্টাল</h1>
-        <p>ইন্ডাস্ট্রিয়াল স্টোর অপারেশন, ডকুমেন্টেশন ও প্র্যাকটিক্যাল রিপোর্টিং গাইড</p>
+        <h1>ইন্ডাস্ট্রিয়াল স্টোর, ইনভেন্টরি ও সাপ্লাই চেইন পোর্টাল</h1>
+        <p>সম্পূর্ণ SOP, ইনভেন্টরি মডেল, KPI, লাইভ ক্যালকুলেটর ও PDF/Excel রিপোর্টিং ওয়ার্কস্পেস</p>
       </div>
     </div>
 
     <div class="search-box">
-      <input type="text" id="globalSearch" placeholder="খুঁজুন: GRN, FIFO, BIN Card, Chemical, Audit..." autocomplete="off" />
+      <input type="text" id="globalSearch" placeholder="খুঁজুন: ABC, EOQ, KPI, GRN, FEFO, MSDS, Gate Pass..." autocomplete="off" />
       <div class="search-results-dropdown" id="searchDropdown"></div>
     </div>
   </div>
@@ -616,20 +588,20 @@
 <footer>
   <div class="footer-inner">
     <div class="disclaimer">
-      <strong>ডিসক্লেইমার (Disclaimer):</strong> এই পোর্টালটি সম্পূর্ণ শিক্ষামূলক ও পেশাগত দক্ষতা বৃদ্ধির উদ্দেশ্যে তৈরি। এখানে প্রদত্ত স্ট্যান্ডার্ড অপারেটিং প্রসিডিউর (SOP), রিপোর্ট ফরম্যাট এবং ইনভেন্টরি পদ্ধতিগুলো সাধারণ ইন্ডাস্ট্রিয়াল মানদণ্ড অনুসরণ করে সাজানো হয়েছে; প্রতিষ্ঠানভেদে অভ্যন্তরীণ নীতিমালা ও ERP ফরম্যাটে কিছুটা ভিন্নতা থাকতে পারে।
+      <strong>ডিসক্লেইমার (Disclaimer):</strong> এই পোর্টালটি সম্পূর্ণ শিক্ষামূলক ও পেশাগত দক্ষতা বৃদ্ধির উদ্দেশ্যে তৈরি। এখানে প্রদত্ত স্ট্যান্ডার্ড অপারেটিং প্রসিডিউর (SOP), KPI সূত্র, রিপোর্ট ফরম্যাট এবং ইনভেন্টরি মডেলগুলো আন্তর্জাতিক সাপ্লাই চেইন ও ইন্ডাস্ট্রিয়াল মানদণ্ড অনুসরণ করে সাজানো হয়েছে; প্রতিষ্ঠানভেদে অভ্যন্তরীণ নীতিমালা ও ERP ফরম্যাটে ভিন্নতা থাকতে পারে।
     </div>
-    <p>© 2026 Store Knowledge Hub | তৈরি হয়েছে ইন্ডাস্ট্রিয়াল স্টোর ও সাপ্লাই চেইন শিক্ষানবিশদের জন্য।</p>
+    <p>© 2026 Store Knowledge Hub Pro | ইন্ডাস্ট্রিয়াল স্টোর ও সাপ্লাই চেইন পেশাজীবীদের জন্য।</p>
   </div>
 </footer>
 
 <script>
 // ==========================================
-// 1. COMPLETE KNOWLEDGE BASE & SITE MAP DATA
+// 1. COMPREHENSIVE KNOWLEDGE BASE (A-Z)
 // ==========================================
 const portalData = [
   {
     id: "home",
-    title: "১. Home (হোম)",
+    title: "১. Home (ড্যাশবোর্ড)",
     subTabs: []
   },
   {
@@ -642,45 +614,48 @@ const portalData = [
         upTabs: [
           {
             id: "mgmt-duties",
-            title: "মূল দায়িত্ব",
+            title: "মূল দায়িত্ব ও কর্তৃত্ব",
             html: `
-              <h2>স্টোর ম্যানেজার ও অ্যাসিস্ট্যান্ট ম্যানেজারের মূল দায়িত্ব</h2>
+              <h2>Head of Store / Store Manager-এর কৌশলগত দায়িত্ব</h2>
               <ul class="clean-list">
-                <li><strong>পলিসি ও SOP প্রণয়ন:</strong> স্টোরের মালামাল গ্রহণ, সংরক্ষণ ও ইস্যুর জন্য স্ট্যান্ডার্ড অপারেটিং প্রসিডিউর (SOP) তৈরি ও বাস্তবায়ন।</li>
-                <li><strong>ইনভেন্টরি অপ্টিমাইজেশন:</strong> ওভার-স্টকিং বা স্টক-আউট রোধ করতে Min-Max লেভেল এবং Re-order Point নির্ধারণ।</li>
-                <li><strong>FIFO ও FEFO নিশ্চিতকরণ:</strong> পুরনো বা মেয়াদোত্তীর্ণ হওয়ার ঝুঁকিতে থাকা মালামাল আগে ইস্যু হচ্ছে কি না তা তদারকি করা।</li>
-                <li><strong>ডেড স্টক নিয়ন্ত্রণ:</strong> দীর্ঘদিন অব্যবহৃত (Slow-moving ও Non-moving) মালামালের তালিকা তৈরি করে ম্যানেজমেন্টকে সিদ্ধান্ত নিতে সহায়তা করা।</li>
-                <li><strong>আন্তঃবিভাগীয় সমন্বয়:</strong> Purchase, Production, Quality Control (QC) এবং Accounts বিভাগের সাথে নিয়মিত সমন্বয় রাখা।</li>
+                <li><strong>SOP ও পলিসি প্রণয়ন:</strong> মালামাল রিসিভ, কোয়ারেন্টাইন, বিনিং, ইস্যু ও ডিসপ্যাচের জন্য লিখিত Standard Operating Procedure (SOP) তৈরি ও প্রয়োগ।</li>
+                <li><strong>ইনভেন্টরি বাজেট ও কন্ট্রোল:</strong> ওয়ার্কিং ক্যাপিটাল যেন অব্যবহৃত স্টকে আটকে না থাকে সেজন্য <strong>Inventory Turnover Ratio</strong> পর্যবেক্ষণ এবং Min-Max স্টক লেভেল অনুমোদন।</li>
+                <li><strong>FIFO ও FEFO কমপ্লায়েন্স:</strong> ব্যাচ ট্র্যাকিং ও এক্সপায়ারি মনিটরিং নিশ্চিত করে মেয়াদোত্তীর্ণজনিত আর্থিক ক্ষতি (Expiry Write-off) শূন্যে নামিয়ে আনা।</li>
+                <li><strong>ডেড স্টক ও স্ক্র্যাপ ম্যানেজমেন্ট:</strong> প্রতি ত্রৈমাসিকে (Quarterly) Non-moving ও Obsolete আইটেমের তালিকা তৈরি করে প্রকিউরমেন্ট ও ফাইন্যান্স কমিটির মাধ্যমে ডিসপোজাল বা নিলামের ব্যবস্থা করা।</li>
+                <li><strong>আন্তঃবিভাগীয় সমন্বয় (S&OP):</strong> Production Planning, Procurement, Quality Control (QC), Logistics এবং Accounts বিভাগের সাথে সাপ্তাহিক সমন্বয় সভা পরিচালনা।</li>
               </ul>`
           },
           {
             id: "mgmt-routine",
-            title: "দৈনন্দিন রুটিন",
+            title: "দৈনন্দিন ও মাসিক রুটিন",
             html: `
-              <h2>দৈনন্দিন ও মাসিক কার্যতালিকা</h2>
-              <ul class="clean-list">
-                <li><strong>সকাল (০৯:০০ - ১০:৩০):</strong> আগের দিনের GRN ও Issue সামারি পর্যালোচনা এবং জরুরি প্রোডাকশন রিকুইজিশন অনুমোদন।</li>
-                <li><strong>দুপুর (১১:০০ - ০২:০০):</strong> স্টোর ফ্লোর পরিদর্শন, সেফটি ও হাউজকিপিং চেক এবং সাপ্লায়ার ডেলিভারি শিডিউল তদারকি।</li>
-                <li><strong>বিকাল (০৩:০০ - ০৫:০০):</strong> ক্রিটিক্যাল আইটেমের স্টক লেভেল চেক, Purchase Requisition (PR) স্বাক্ষর ও হেড অফিসে রিপোর্ট পাঠানো।</li>
-                <li><strong>মাসিক রুটিন:</strong> মাস শেষে ফিজিক্যাল স্টক ভেরিফিকেশন পরিচালনা ও ভ্যারিয়েন্স রিপোর্ট অনুমোদন।</li>
-              </ul>`
+              <h2>স্টোর ম্যানেজারের সময়ভিত্তিক কার্যতালিকা</h2>
+              <table class="doc-table">
+                <thead><tr><th>সময় / পর্যায়</th><th>মূল কার্যক্রম</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>দৈনিক সকাল</strong></td><td>আগের দিনের GRN ও Issue ভলিউম চেক, জরুরি প্রোডাকশন শর্টেজ অ্যালার্ট দেখা এবং সাপ্লায়ার আনলোডিং শিডিউল ঠিক করা।</td></tr>
+                  <tr><td><strong>দৈনিক বিকাল</strong></td><td>Re-order লেভেলে নামা আইটেমের Purchase Requisition (PR) অনুমোদন, Returnable Gate Pass পেন্ডিং চেক ও ম্যানেজমেন্ট ড্যাশবোর্ড আপডেট।</td></tr>
+                  <tr><td><strong>সাপ্তাহিক</strong></td><td>সাইকেল কাউন্ট (Cycle Count) ভ্যারিয়েন্স পর্যালোচনা, স্টোর সেফটি ও 5S অডিট এবং টিম ব্রিফিং।</td></tr>
+                  <tr><td><strong>মাসিক / বাৎসরিক</strong></td><td>মাস শেষে কাট-অফ (Cut-off) ঘোষণা, ১০০% ফিজিক্যাল ইনভেন্টরি কাউন্ট এবং অ্যাকাউন্টসের সাথে স্টক ভ্যালুয়েশন রিকনসিলিয়েশন।</td></tr>
+                </tbody>
+              </table>`
           },
           {
             id: "mgmt-skills",
-            title: "প্রয়োজনীয় স্কিল",
+            title: "প্রয়োজনীয় দক্ষতা",
             html: `
-              <h2>প্রয়োজনীয় দক্ষতা ও যোগ্যতা</h2>
+              <h2>প্রয়োজনীয় পেশাগত ও প্রযুক্তিগত দক্ষতা</h2>
               <ul class="clean-list">
-                <li><strong>ERP ও ডেটা অ্যানালাইসিস:</strong> SAP, Oracle বা কাস্টম ERP সফটওয়্যার এবং অ্যাডভান্সড Microsoft Excel (Pivot Table, VLOOKUP/XLOOKUP, Macro)।</li>
-                <li><strong>সাপ্লাই চেইন জ্ঞান:</strong> লিড টাইম (Lead Time), EOQ (Economic Order Quantity) এবং কস্টিং সম্পর্কে স্বচ্ছ ধারণা।</li>
-                <li><strong>লিডারশিপ ও অডিট দক্ষতা:</strong> টিম পরিচালনা, সংকট মোকাবিলা এবং ইন্টারনাল/এক্সটার্নাল অডিট ফেস করার সক্ষমতা।</li>
+                <li><strong>ERP ও WMS দক্ষতা:</strong> SAP (MM Module), Oracle NetSuite, Odoo বা কাস্টম ERP সফটওয়্যারে মাস্টার ডেটা ও ট্রানজ্যাকশন অডিট।</li>
+                <li><strong>অ্যাডভান্সড ডেটা অ্যানালাইসিস:</strong> MS Excel-এ Pivot Table, Power Query, XLOOKUP, Conditional Formatting এবং ABC-VED ম্যাট্রিক্স তৈরি।</li>
+                <li><strong>কমার্শিয়াল ও ভ্যাট জ্ঞান:</strong> LC (Letter of Credit) ডকুমেন্ট, বিল অফ এন্ট্রি, মূসক ৬.৩ (ভ্যাট চালান) এবং বন্ডেড ওয়্যারহাউজ নিয়মাবলি সম্পর্কে ধারণা।</li>
               </ul>`
           }
         ]
       },
       {
         id: "executive",
-        title: "Executive & Officer",
+        title: "Executive & Store Officer",
         upTabs: [
           {
             id: "exec-duties",
@@ -688,50 +663,49 @@ const portalData = [
             html: `
               <h2>Senior Store Executive / Store Officer-এর দায়িত্ব</h2>
               <ul class="clean-list">
-                <li><strong>PO ও চালান যাচাই:</strong> সাপ্লায়ারের ডেলিভারি চালানের সাথে প্রতিষ্ঠানের Purchase Order (PO) মিলিয়ে দেখা।</li>
-                <li><strong>GRN ও MRR এন্ট্রি:</strong> QC পাশ হওয়ার পর সফটওয়্যার বা এক্সেলে নির্ভুলভাবে Goods Received Note (GRN) তৈরি করা।</li>
-                <li><strong>রিপোর্টিং:</strong> Daily Stock Report, Consumption Report এবং Monthly Closing Report প্রস্তুত করা।</li>
-                <li><strong>PR ইস্যু:</strong> যেসব আইটেম Re-order লেভেলে পৌঁছেছে সেগুলোর জন্য Purchase Requisition তৈরি করা।</li>
+                <li><strong>Three-Way Matching:</strong> সাপ্লায়ারের চালান (Challan/Invoice), প্রতিষ্ঠানের Purchase Order (PO) এবং QC রিপোর্টের মধ্যে শতভাগ মিল যাচাই করে ERP/এক্সেলে <strong>GRN</strong> পোস্টিং দেওয়া।</li>
+                <li><strong>ডেইলি ও মান্থলি রিপোর্টিং:</strong> Daily Stock Status, Raw Material Consumption Report, Batch Traceability Report এবং Pending PR Tracker তৈরি।</li>
+                <li><strong>রিকনসিলিয়েশন:</strong> সিস্টেম ব্যালেন্স (Book Stock) ও স্টোর কিপারের BIN Card ব্যালেন্সের মধ্যে গরমিল দেখা দিলে তাৎক্ষণিক তদন্ত করা।</li>
+                <li><strong>সাপ্লায়ার ক্লেইম (Discrepancy Note):</strong> শর্ট সাপ্লাই বা ড্যামেজ মাল আসলে <em>Material Discrepancy Report (MDR)</em> তৈরি করে পারচেজ বিভাগকে পাঠানো।</li>
               </ul>`
           },
           {
             id: "exec-routine",
             title: "দৈনন্দিন রুটিন",
             html: `
-              <h2>দৈনন্দিন কাজের ধারাবাহিকতা</h2>
+              <h2>দৈনন্দিন অপারেশনাল চেকলিস্ট</h2>
               <ul class="clean-list">
-                <li>গেট এন্ট্রি রেজিস্টার চেক করে নতুন আসা মালামালের চালান গ্রহণ ও QC টিমকে ইনফর্ম করা।</li>
-                <li>প্রোডাকশন ফ্লোর থেকে আসা অনুমোদিত রিকুইজিশন অনুযায়ী Issue Voucher এন্ট্রি দেওয়া।</li>
-                <li>দিন শেষে সফটওয়্যার ব্যালেন্সের সাথে স্টোর কিপারের BIN Card ব্যালেন্স ক্রস-চেক করা।</li>
+                <li>সকালে গেট এন্ট্রি রেজিস্টার ও সিকিউরিটি লগ মিলিয়ে নতুন গাড়ির চালান গ্রহণ ও QC-তে স্যাম্পল রিকুইজিশন পাঠানো।</li>
+                <li>প্রোডাকশন থেকে আসা অনুমোদিত Material Requisition যাচাই করে Issue Voucher এন্ট্রি দেওয়া।</li>
+                <li>দিন শেষে সকল হার্ডকপি ভাউচার (GRN, Issue Slip, Gate Pass) সিরিয়াল নম্বর অনুযায়ী ফাইলিং করা।</li>
               </ul>`
           },
           {
             id: "exec-skills",
-            title: "প্রয়োজনীয় স্কিল",
+            title: "প্রয়োজনীয় দক্ষতা",
             html: `
               <h2>প্রয়োজনীয় দক্ষতা</h2>
               <ul class="clean-list">
-                <li>নির্ভুল ডেটা এন্ট্রি, MS Excel ফর্মুলা ও ডকুমেন্ট ফরম্যাটিং।</li>
-                <li>ইনভেন্টরি অ্যাকাউন্টিং ও ভ্যাট/চালান (যেমন মূসক ৬.৩) সম্পর্কে প্রাথমিক ধারণা।</li>
-                <li>দ্রুত কমিউনিকেশন ও ফাইলিং সিস্টেম মেইনটেইন করা।</li>
+                <li>নির্ভুল ডেটা এন্ট্রি, এক্সেল ফর্মুলা (<code>SUMIFS</code>, <code>IF</code>, <code>COUNTIF</code>, <code>SUBTOTAL</code>) এবং ডকুমেন্টেশন।</li>
+                <li>ইউনিট কনভার্সন (যেমন—ড্রাম থেকে কেজি/লিটার, বক্স থেকে পিস) ও ব্যাচ ট্র্যাকিংয়ের সূক্ষ্ম জ্ঞান।</li>
               </ul>`
           }
         ]
       },
       {
         id: "keeper",
-        title: "Store Keeper",
+        title: "Store Keeper & Asst. Keeper",
         upTabs: [
           {
             id: "keep-duties",
             title: "মূল দায়িত্ব",
             html: `
-              <h2>Store Keeper ও Assistant Store Keeper-এর দায়িত্ব</h2>
+              <h2>Store Keeper-এর দায়িত্ব</h2>
               <ul class="clean-list">
-                <li><strong>ফিজিক্যাল কাস্টডি:</strong> স্টোরের ভেতরে থাকা প্রতিটি পণ্যের সরাসরি জিম্মাদার হিসেবে নিরাপত্তা নিশ্চিত করা।</li>
-                <li><strong>BIN Card আপডেট:</strong> প্রতিটি র‍্যাক বা প্যালেটে ঝুলানো বিন কার্ডে প্রতিবার রিসিভ ও ইস্যুর সাথে সাথে ব্যালেন্স আপডেট করা।</li>
-                <li><strong>মালামাল ইস্যু:</strong> অনুমোদিত রিকুইজিশন স্লিপ দেখে সঠিক ব্যাচ/লট (FIFO/FEFO অনুযায়ী) বুঝিয়ে দেওয়া।</li>
-                <li><strong>স্টোর সিকিউরিটি:</strong> স্টোর রুমের চাবি সংরক্ষণ ও অননুমোদিত ব্যক্তির প্রবেশ নিয়ন্ত্রণ করা।</li>
+                <li><strong>ফিজিক্যাল কাস্টডি ও নিরাপত্তা:</strong> স্টোরের ভেতরে থাকা প্রতিটি পণ্যের ফিজিক্যাল রক্ষণাবেক্ষণ, চাবি নিয়ন্ত্রণ ও অননুমোদিত প্রবেশ রোধ।</li>
+                <li><strong>র‍্যাক ও বিন ব্যবস্থাপনা:</strong> অনুমোদিত মালামাল নির্দিষ্ট লোকেশন কোড অনুযায়ী সাজানো এবং প্রতিটি র‍্যাকে ঝুলানো <strong>BIN Card</strong> তাৎক্ষণিক আপডেট রাখা।</li>
+                <li><strong>FIFO / FEFO বাস্তবায়ন:</strong> ইস্যু করার সময় পুরনো বা আগে মেয়াদ শেষ হওয়া ব্যাচ খুঁজে বের করে প্রোডাকশনকে বুঝিয়ে দেওয়া।</li>
+                <li><strong>লুজ/আংশিক ড্রাম কন্ট্রোল:</strong> খোলা ড্রাম বা বস্তা সঠিকভাবে রিসিল (Reseal) করে গায়ে অবশিষ্ট নিট ওজন লিখে রাখা।</li>
               </ul>`
           },
           {
@@ -740,19 +714,18 @@ const portalData = [
             html: `
               <h2>দৈনন্দিন রুটিন</h2>
               <ul class="clean-list">
-                <li>সকালে স্টোর খুলে তাপমাত্রা, আর্দ্রতা ও কোনো লিকেজ বা ক্ষতি হয়েছে কি না তা পরীক্ষা করা।</li>
-                <li>নতুন রিসিভ হওয়া মাল নির্দিষ্ট লোকেশন কোড অনুযায়ী র‍্যাকে সাজানো ও লেবেল লাগানো।</li>
-                <li>প্রতিদিন অন্তত ৫-১০টি র‍্যান্ডম আইটেম গণনা (Cycle Count) করে খাতার সাথে মিলানো।</li>
+                <li>স্টোর খুলে রুমের তাপমাত্রা ও আর্দ্রতা লগবুকে লেখা এবং কোনো ড্রাম বা পাইপে লিকেজ আছে কি না দেখা।</li>
+                <li>প্রতিদিন অন্তত ১০টি র‍্যান্ডম আইটেম ফিজিক্যালি গুনে বিন কার্ড ও এক্সিকিউটিভের সফটওয়্যার ব্যালেন্সের সাথে মিলানো।</li>
               </ul>`
           },
           {
             id: "keep-skills",
-            title: "প্রয়োজনীয় স্কিল",
+            title: "প্রয়োজনীয় দক্ষতা",
             html: `
               <h2>প্রয়োজনীয় দক্ষতা</h2>
               <ul class="clean-list">
-                <li>পণ্য চেনার সক্ষমতা, পরিমাপ ও ওজন (Weight/Volume) হিসাবের দক্ষতা।</li>
-                <li>সততা, শৃঙ্খলাবোধ ও পরিচ্ছন্নভাবে খাতা-কলম বা হ্যান্ডহেল্ড স্ক্যানার পরিচালনা।</li>
+                <li>ডিজিটাল ওয়েইং স্কেল পরিচালনা, পণ্যের গ্রেড ও প্যাকেজিং চেনার বাস্তব অভিজ্ঞতা।</li>
+                <li>সততা, শৃঙ্খলাবোধ এবং পরিচ্ছন্ন হাতের লেখায় বিন কার্ড মেইনটেইন করা।</li>
               </ul>`
           }
         ]
@@ -767,10 +740,9 @@ const portalData = [
             html: `
               <h2>Store Assistant, Helper ও Loader-এর দায়িত্ব</h2>
               <ul class="clean-list">
-                <li><strong>লোডিং ও আনলোডিং:</strong> ট্রাক বা কাভার্ড ভ্যান থেকে সাবধানে মালামাল নামানো ও ডেলিভারি গাড়িতে তোলা।</li>
-                <li><strong>বিনিং ও স্ট্যাকিং:</strong> স্টোর কিপারের নির্দেশনা অনুযায়ী প্যালেট বা র‍্যাকে নির্ধারিত উচ্চতা মেনে মাল সাজানো।</li>
-                <li><strong>প্যাকিং ও ওজন:</strong> ইস্যু করার সময় ড্রাম, বস্তা বা কার্টন ওজন করা ও সিল করা।</li>
-                <li><strong>হাউজকিপিং:</strong> স্টোরের মেঝে, র‍্যাক ও প্যালেট নিয়মিত পরিষ্কার ও ধুলামুক্ত রাখা।</li>
+                <li><strong>নিরাপদ লোডিং-আনলোডিং:</strong> ট্রাক থেকে মালামাল নামানো ও ডেলিভারি গাড়িতে তোলা; ভঙ্গুর (Fragile) বা কেমিক্যাল ড্রাম সাবধানে হ্যান্ডলিং করা।</li>
+                <li><strong>প্যালেটাইজেশন ও স্ট্যাকিং:</strong> স্টোর কিপারের নির্দেশনায় নির্ধারিত উচ্চতা মেনে (যেমন সর্বোচ্চ ৩ বা ৪ স্তর) প্যালেটে মাল সাজানো।</li>
+                <li><strong>ওজন ও প্যাকিং:</strong> ইস্যু করার জন্য মাল ওজন করা, স্টিকার লাগানো এবং স্টোর ফ্লোর ধুলামুক্ত (5S) রাখা।</li>
               </ul>`
           },
           {
@@ -779,19 +751,18 @@ const portalData = [
             html: `
               <h2>দৈনন্দিন রুটিন</h2>
               <ul class="clean-list">
-                <li>সকালে স্টোরের প্যাসেজ ও র‍্যাক পরিষ্কার করা এবং ট্রলি/হ্যান্ড প্যালেট চেক করা।</li>
-                <li>রিকুইজিশন অনুযায়ী র‍্যাক থেকে মাল বের করে ইস্যু জোনে এনে রাখা।</li>
-                <li>কাজ শেষে ব্যবহৃত টুলস ও ওজন মেশিন নির্দিষ্ট স্থানে গুছিয়ে রাখা।</li>
+                <li>সকালে প্যাসেজ ও র‍্যাক পরিষ্কার করা, হ্যান্ড প্যালেট ট্রলি ও ওজন মেশিন জিরো (Tare) চেক করা।</li>
+                <li>রিকুইজিশন অনুযায়ী র‍্যাক থেকে মাল বের করে ইস্যু স্টেজিং এরিয়ায় রাখা।</li>
               </ul>`
           },
           {
             id: "sup-skills",
-            title: "প্রয়োজনীয় স্কিল",
+            title: "প্রয়োজনীয় দক্ষতা",
             html: `
               <h2>প্রয়োজনীয় দক্ষতা</h2>
               <ul class="clean-list">
-                <li>শারীরিক সক্ষমতা ও নিরাপদ ম্যাটেরিয়াল হ্যান্ডলিং (Manual Handling & Pallet Jack ব্যবহার)।</li>
-                <li>কেমিক্যাল বা ভঙ্গুর (Fragile) পণ্যের সতর্কতা চিহ্ন (Safety Symbols) চেনার জ্ঞান।</li>
+                <li>সঠিক ভঙ্গিতে ভার উত্তোলন (Ergonomic Lifting) ও হ্যান্ড প্যালেট/ফর্কলিফট সিগন্যাল বোঝা।</li>
+                <li>কেমিক্যাল হ্যাজার্ড সিম্বল (দাহ্য, ক্ষয়কারী, বিষাক্ত) চেনা ও PPE ব্যবহার।</li>
               </ul>`
           }
         ]
@@ -800,153 +771,167 @@ const portalData = [
   },
   {
     id: "operations",
-    title: "৩. Store Operations",
+    title: "৩. Store Operations & SOP",
     subTabs: [
       {
         id: "receiving",
-        title: "Receiving & QC",
+        title: "Receiving & QC Quarantine",
         upTabs: [
           {
             id: "rec-po",
-            title: "PO ও চালান যাচাই",
+            title: "১. গেট এন্ট্রি ও PO যাচাই",
             html: `
-              <h2>Purchase Order (PO) ও চালান যাচাই প্রক্রিয়া</h2>
-              <ul class="clean-list">
-                <li>গাড়ি গেটে প্রবেশের পর সাপ্লায়ারের ডেলিভারি চালান, প্যাকিং লিস্ট এবং মূসক চালান সংগ্রহ করুন।</li>
-                <li>প্রতিষ্ঠানের অনুমোদিত PO-এর সাথে পণ্যের নাম, স্পেসিফিকেশন, গ্রেড এবং অর্ডারকৃত পরিমাণ মিলিয়ে দেখুন।</li>
-                <li>অতিরিক্ত বা কম পরিমাণ (Short/Excess Supply) থাকলে তাৎক্ষণিক পারচেজ ডিপার্টমেন্ট ও ম্যানেজারকে জানান।</li>
-              </ul>`
+              <h2>মালামাল গ্রহণের স্ট্যান্ডার্ড প্রসিডিউর (Inbound SOP)</h2>
+              <ol class="clean-list">
+                <li><strong>গেট এন্ট্রি:</strong> গাড়ি ফ্যাক্টরি গেটে আসলে সিকিউরিটি গাড়ির নম্বর, ড্রাইভারের নাম, সাপ্লায়ার চালান নম্বর ও সময় <em>Gate Inward Register</em>-এ লিখবেন।</li>
+                <li><strong>ডকুমেন্ট ক্রস-চেক:</strong> স্টোর এক্সিকিউটিভ সাপ্লায়ারের চালান, প্যাকিং লিস্ট এবং মূসক ৬.৩ চালানের সাথে প্রতিষ্ঠানের অনুমোদিত <strong>Purchase Order (PO)</strong> মিলিয়ে দেখবেন।</li>
+                <li><strong>বাহ্যিক পরিদর্শন:</strong> গাড়ি থেকে নামানোর আগেই কার্টন বা ড্রামের সিল অক্ষত আছে কি না, কোনো লিকেজ বা ভেজা ভাব আছে কি না এবং উৎপাদন ও মেয়াদোত্তীর্ণের তারিখ (Mfg & Exp Date) ঠিক আছে কি না পরীক্ষা করুন।</li>
+              </ol>`
           },
           {
             id: "rec-qc",
-            title: "QC হ্যান্ডওভার",
+            title: "২. Quarantine ও QC হ্যান্ডওভার",
             html: `
-              <h2>কোয়ালিটি কন্ট্রোল (QC) হ্যান্ডওভার ও Quarantined Zone</h2>
+              <h2>Quarantine Zone ও কোয়ালিটি কন্ট্রোল (QC) প্রক্রিয়া</h2>
+              <div class="warn-box">
+                <strong>গুরুত্বপূর্ণ নিয়ম:</strong> QC ছাড়পত্র (COA / Lab Test Pass) পাওয়ার আগে কোনো কাঁচামাল বা প্যাকিং ম্যাটেরিয়াল মূল স্টকে মেশানো বা প্রোডাকশনে ইস্যু করা সম্পূর্ণ নিষিদ্ধ।
+              </div>
               <ul class="clean-list">
-                <li>আনলোড করা মালামাল সরাসরি মূল স্টকে না তুলে প্রথমে <strong>Quarantine / Holding Area</strong>-তে রাখুন এবং "Under Test / Hold" ট্যাগ লাগান।</li>
-                <li>QC টিম স্যাম্পল সংগ্রহ করে ল্যাব টেস্ট সম্পন্ন করার পর <strong>QC Pass / Approved</strong> রিপোর্ট দিলে তবেই GRN ইস্যু করুন।</li>
-                <li>কোনো মাল <strong>QC Rejected</strong> হলে সেটিতে লাল রঙের "Rejected" ট্যাগ লাগিয়ে আলাদা জোনে রেখে সাপ্লায়ারকে ফেরত পাঠানোর ব্যবস্থা করুন।</li>
+                <li><strong>Quarantine / Holding Area:</strong> নতুন আসা মাল আনলোড করে হলুদ মার্কিং করা কোয়ারেন্টাইন জোনে রাখুন এবং গায়ে <strong>"UNDER TEST / QUARANTINE"</strong> ট্যাগ লাগান।</li>
+                <li><strong>স্যাম্পলিং ও টেস্ট:</strong> স্টোর থেকে QC বিভাগে <em>Sample Request Slip</em> পাঠালে QC ইন্সপেক্টর স্যাম্পল সংগ্রহ করে ল্যাবে পরীক্ষা করবেন।</li>
+                <li><strong>Approved vs Rejected:</strong> QC পাশ করলে সবুজ <strong>"APPROVED"</strong> স্টিকার লাগিয়ে মূল র‍্যাকে তুলুন এবং GRN তৈরি করুন। ফেল করলে লাল <strong>"REJECTED"</strong> স্টিকার লাগিয়ে লকড রিজেকশন জোনে সরিয়ে রাখুন।</li>
               </ul>`
           },
           {
             id: "rec-unload",
-            title: "আনলোডিং নিয়ম",
+            title: "৩. ডিসক্রিপেন্সি ও রিটার্ন",
             html: `
-              <h2>নিরাপদ আনলোডিং নিয়মাবলি</h2>
+              <h2>শর্ট সাপ্লাই, ড্যামেজ ও সাপ্লায়ার রিটার্ন</h2>
               <ul class="clean-list">
-                <li>আনলোড করার আগে গাড়ির চাকায় হুইল চক (Wheel Chock) লাগানো আছে কি না নিশ্চিত করুন।</li>
-                <li>ড্রাম বা ভারী কার্টন গাড়ি থেকে মাটিতে ফেলা যাবে না; র‍্যাম্প, ফর্কলিফট বা হ্যান্ড প্যালেট ব্যবহার করুন।</li>
-                <li>ক্ষতিগ্রস্ত বা লিক হওয়া প্যাকেজ আলাদা করে ছবি তুলে রাখুন এবং চালানে নোট লিখুন।</li>
+                <li>চালানের তুলনায় মাল কম আসলে বা ভাঙা/লিক অবস্থায় পাওয়া গেলে চালানের কপিতে সাপ্লায়ারের প্রতিনিধির স্বাক্ষরসহ নোট লিখুন।</li>
+                <li>তাৎক্ষণিক <strong>Material Discrepancy Report (MDR)</strong> ইস্যু করে পারচেজ ও অ্যাকাউন্টস বিভাগকে জানান, যাতে শুধুমাত্র গ্রহণকৃত ভালো মালের (Accepted Qty) বিল পরিশোধ হয়।</li>
               </ul>`
           }
         ]
       },
       {
         id: "storage",
-        title: "Storage & Binning",
+        title: "Storage, Slotting & 5S",
         upTabs: [
           {
             id: "sto-rack",
-            title: "র‍্যাক ও প্যালেট বিন্যাস",
+            title: "র‍্যাক লোকেশন ও Slotting",
             html: `
-              <h2>র‍্যাক ও প্যালেট বিন্যাস (Binning & Slotting)</h2>
+              <h2>ওয়ারহাউজ স্লটিং (Slotting) ও লোকেশন কোডিং</h2>
+              <p>যেকোনো পণ্য ৩০ সেকেন্ডের মধ্যে খুঁজে বের করার জন্য বৈজ্ঞানিক লোকেশন কোডিং জরুরি:</p>
+              <div class="info-box en">
+                <strong>Location Code Format:</strong> <code>[Store/Zone] - [Aisle/Row] - [Rack] - [Shelf/Level] - [Bin]</code><br/>
+                <em>Example:</em> <strong>RM-A-R03-S02-B04</strong> (Raw Material Store, Zone A, Rack 03, Shelf 02, Bin 04)
+              </div>
               <ul class="clean-list">
-                <li><strong>প্যালেটাইজেশন:</strong> কোনো কাঁচামাল বা কার্টন সরাসরি ফ্লোরে রাখা যাবে না; অবশ্যই কাঠের বা প্লাস্টিকের প্যালেটের ওপর রাখুন (মেঝে থেকে অন্তত ৪-৬ ইঞ্চি উপরে)।</li>
-                <li><strong>লোকেশন কোডিং:</strong> প্রতিটি র‍্যাকের নির্দিষ্ট কোড দিন (যেমন: <code>Zone-A / Rack-02 / Shelf-03 / Bin-04</code>) যাতে যেকোনো নতুন কর্মীও দ্রুত পণ্য খুঁজে পান।</li>
-                <li><strong>ABC শ্রেণিবিন্যাস:</strong> যেসব মাল প্রতিদিন বেশি ব্যবহৃত হয় (A-Class), সেগুলো স্টোরের গেটের কাছাকাছি রাখুন।</li>
+                <li><strong>Golden Zone Slotting:</strong> যেসব আইটেম প্রতিদিন বারবার ইস্যু হয় (Fast-moving), সেগুলো কোমর থেকে বুক সমান উচ্চতার র‍্যাকে এবং গেটের কাছাকাছি রাখুন যাতে কর্মীদের হাঁটাহাঁটি ও সময় বাঁচে।</li>
+                <li><strong>ভারী মালামাল নিচে:</strong> ভারী ড্রাম ও বস্তা সবসময় র‍্যাকের একদম নিচের স্তরে বা ফ্লোর প্যালেটে রাখুন; হালকা কার্টন উপরের শেলফে রাখুন।</li>
               </ul>`
           },
           {
-            id: "sto-label",
-            title: "লেবেলিং",
+            id: "sto-5s",
+            title: "স্টোরে 5S বাস্তবায়ন",
             html: `
-              <h2>সঠিক লেবেলিং ও আইডেন্টিফিকেশন</h2>
-              <ul class="clean-list">
-                <li>প্রতিটি র‍্যাক ও ড্রামের গায়ে স্পষ্ট লেবেল থাকতে হবে: <strong>Item Code, Item Name, Batch/Lot No, Mfg. Date, Exp. Date এবং Status (Approved)</strong>।</li>
-                <li>আংশিক ব্যবহৃত (Loose/Opened) ড্রাম বা বস্তা ভালোভাবে সিল করে গায়ে "OPENED" স্টিকার ও অবশিষ্ট ওজন লিখে রাখুন।</li>
-              </ul>`
+              <h2>স্টোর ব্যবস্থাপনায় জাপানি 5S পদ্ধতি</h2>
+              <table class="doc-table">
+                <thead><tr><th>ধাপ (5S)</th><th>অর্থ</th><th>স্টোরে বাস্তব প্রয়োগ</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>1. Sort (Seiri)</strong></td><td>বাছাইকরণ</td><td>অপ্রয়োজনীয় ভাঙা প্যালেট, খালি কার্টন ও ডেড স্টক স্টোর ফ্লোর থেকে সরিয়ে ফেলা।</td></tr>
+                  <tr><td><strong>2. Set in Order (Seiton)</strong></td><td>সুশৃঙ্খল বিন্যাস</td><td>প্রতিটি আইটেমের জন্য নির্দিষ্ট লোকেশন কোড, ফ্লোর মার্কিং (হলুদ লাইন) ও লেবেলিং।</td></tr>
+                  <tr><td><strong>3. Shine (Seiso)</strong></td><td>পরিষ্কার-পরিচ্ছন্নতা</td><td>প্রতিদিন ফ্লোর, র‍্যাক ও ড্রামের ধুলাবালি পরিষ্কার করা ও পোকামাকড়/ইঁদুর নিয়ন্ত্রণ (Pest Control)।</td></tr>
+                  <tr><td><strong>4. Standardize (Seiketsu)</strong></td><td>মানদণ্ড নির্ধারণ</td><td>একই রঙের ট্যাগ, স্ট্যান্ডার্ড ফরম্যাট ও দৈনিক ক্লিনিং চেকলিস্ট চালু রাখা।</td></tr>
+                  <tr><td><strong>5. Sustain (Shitsuke)</strong></td><td>ধারাবাহিকতা রক্ষা</td><td>নিয়মিত সাপ্তাহিক অডিট ও কর্মীদের প্রশিক্ষণের মাধ্যমে এই শৃঙ্খলা বজায় রাখা।</td></tr>
+                </tbody>
+              </table>`
           },
           {
             id: "sto-temp",
-            title: "তাপমাত্রা ও আর্দ্রতা",
+            title: "তাপমাত্রা, আর্দ্রতা ও ইউনিট কনভার্সন",
             html: `
-              <h2>তাপমাত্রা ও আর্দ্রতা নিয়ন্ত্রণ (Environmental Control)</h2>
+              <h2>তাপমাত্রা নিয়ন্ত্রণ ও লিকুইড ইউনিট কনভার্সন</h2>
               <ul class="clean-list">
-                <li>স্টোরের দেয়ালে ক্যালিব্রেটেড <strong>Thermo-Hygrometer</strong> স্থাপন করুন এবং দিনে ২ বার (সকাল ১০টা ও বিকাল ৪টা) টেম্পারেচার ও হিউমিডিটি লগবুকে রেকর্ড করুন।</li>
-                <li>আর্দ্রতা সংবেদনশীল পাউডার বা কেমিক্যালের জন্য ডিহিউমিডিফায়ার বা এয়ার-কন্ডিশনড জোন ব্যবহার করুন।</li>
+                <li><strong>Environmental Log:</strong> ক্যালিব্রেটেড ডিজিটাল হাইগ্রোমিটারের সাহায্যে দিনে ২–৩ বার তাপমাত্রা (°C) ও আপেক্ষিক আর্দ্রতা (% RH) রেকর্ড করুন।</li>
+                <li><strong>কেজি (Kg) বনাম লিটার (Litre) হিসাব:</strong> কেমিক্যাল স্টোরে অনেক সময় তরল পণ্য লিটারে মাপা হয় কিন্তু হিসাব রাখা হয় কেজিতে। এক্ষেত্রে আপেক্ষিক গুরুত্ব বা <strong>Specific Gravity (Density)</strong> ব্যবহার করতে হয়:<br/>
+                <code>Weight (Kg) = Volume (Litre) × Specific Gravity</code><br/>
+                <em>উদাহরণ:</em> সালফিউরিক অ্যাসিডের Specific Gravity ১.৮৪ হলে, ১০০ লিটার অ্যাসিডের ওজন হবে ১০০ × ১.৮৪ = ১৮৪ কেজি।</li>
               </ul>`
           }
         ]
       },
       {
         id: "issuing",
-        title: "Issuing & Dispatch",
+        title: "Issuing, Picking & Dispatch",
         upTabs: [
           {
-            id: "iss-req",
-            title: "রিকুইজিশন যাচাই",
+            id: "iss-pick",
+            title: "পিকিং পদ্ধতি (Picking Methods)",
             html: `
-              <h2>Material Requisition (MR) যাচাই</h2>
+              <h2>অর্ডার পিকিং (Picking) পদ্ধতিসমূহ</h2>
               <ul class="clean-list">
-                <li>মৌখিক অনুরোধে কখনোই স্টোর থেকে মালামাল ইস্যু করবেন না; অবশ্যই বিভাগীয় প্রধানের স্বাক্ষরিত <strong>Material Requisition Slip</strong> সংগ্রহ করুন।</li>
-                <li>রিকুইজিশনে আইটেম কোড, ব্যাচ নম্বর, পরিমাণ এবং কোন প্রোডাকশন ব্যাচ বা মেশিনের জন্য নেওয়া হচ্ছে তা লেখা আছে কি না যাচাই করুন।</li>
+                <li><strong>Discrete Picking:</strong> একটি রিকুইজিশনের সব আইটেম একবারে সংগ্রহ করা (জরুরি প্রোডাকশন চাহিদার জন্য সেরা)।</li>
+                <li><strong>Batch Picking:</strong> একাধিক রিকুইজিশনে একই আইটেম থাকলে সবগুলো একসাথে র‍্যাক থেকে বের করে এনে পরে আলাদা করা (সময় সাশ্রয়ী)।</li>
+                <li><strong>Zone Picking:</strong> বড় ওয়্যারহাউজে প্রতিটি জোনের স্টোর কিপার শুধু তার জোনের আইটেম পিক করে কনসোলিডেশন এরিয়ায় পাঠান।</li>
               </ul>`
           },
           {
             id: "iss-handover",
-            title: "হ্যান্ডওভার",
+            title: "হ্যান্ডওভার ও রিটার্ন",
             html: `
-              <h2>হ্যান্ডওভার ও স্বাক্ষর গ্রহণ</h2>
+              <h2>ইস্যু হ্যান্ডওভার ও Excess Material Return</h2>
               <ul class="clean-list">
-                <li>FIFO বা FEFO নিয়ম অনুযায়ী সবচেয়ে পুরনো বা আগে মেয়াদ শেষ হবে এমন ব্যাচের মাল বের করুন।</li>
-                <li>গ্রহণকারীর সামনে ওজন বা গণনা করে বুঝিয়ে দিন এবং Issue Voucher ও BIN Card-এ গ্রহণকারীর স্বাক্ষর নিন।</li>
+                <li>অনুমোদিত রিকুইজিশন ছাড়া কোনো ইস্যু নয়; ইস্যুর সময় প্রোডাকশন প্রতিনিধির সামনে ওজন/গণনা করে ভাউচারে স্বাক্ষর নিন।</li>
+                <li><strong>Material Return Note (MRN):</strong> প্রোডাকশন শেষে কোনো ব্যাচের কাঁচামাল অব্যবহৃত থেকে গেলে তা <em>Material Return Note</em>-এর মাধ্যমে পুনরায় স্টোরে জমা নিতে হবে এবং মূল ব্যাচ নম্বর ও ওজন সহকারে আলাদা র‍্যাকে রাখতে হবে।</li>
               </ul>`
           },
           {
             id: "iss-gate",
-            title: "গেট পাস ও ডেলিভারি",
+            title: "গেট পাস (RGP vs NRGP)",
             html: `
-              <h2>গেট পাস ও ডিসপ্যাচ প্রক্রিয়া</h2>
-              <ul class="clean-list">
-                <li>ফ্যাক্টরি বা কম্পাউন্ডের বাইরে কোনো পণ্য পাঠাতে হলে অবশ্যই <strong>Returnable Gate Pass (RGP)</strong> অথবা <strong>Non-Returnable Gate Pass (NRGP)</strong> ইস্যু করতে হবে।</li>
-                <li>সিকিউরিটি গার্ড গেট পাসের সাথে গাড়ির মাল মিলিয়ে গেট রেজিস্টারে এন্ট্রি দেওয়ার পরই গাড়ি ছাড়বে।</li>
-              </ul>`
+              <h2>Returnable ও Non-Returnable Gate Pass</h2>
+              <table class="doc-table">
+                <thead><tr><th>গেট পাসের ধরন</th><th>কখন ব্যবহৃত হয়</th><th>নিয়ন্ত্রণ ব্যবস্থা</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Returnable Gate Pass (RGP)</strong></td><td>মেরামতের জন্য পাঠানো মেশিন পার্টস, খালি গ্যাস সিলিন্ডার, ক্যালিব্রেশনের জন্য পাঠানো মিটার বা রিটার্নেবল ড্রাম।</td><td>ফেরত আসার সম্ভাব্য তারিখ (Expected Return Date) রেজিস্টারে ট্র্যাক করতে হয়; ফেরত আসলে গেট পাস ক্লোজ করতে হয়।</td></tr>
+                  <tr><td><strong>Non-Returnable Gate Pass (NRGP)</strong></td><td>কাস্টমারের কাছে বিক্রিত পণ্য (Finished Goods), সাপ্লায়ারকে ফেরত দেওয়া রিজেক্টেড মাল বা বিক্রি করা স্ক্র্যাপ।</td><td>ইনভয়েস বা চালানের সাথে মিলিয়ে সিকিউরিটি গেটে কপি জমা দিয়ে স্থায়ীভাবে বাইরে পাঠানো হয়।</td></tr>
+                </tbody>
+              </table>`
           }
         ]
       },
       {
         id: "audit",
-        title: "Stock Audit",
+        title: "Stock Audit & KPIs",
         upTabs: [
           {
-            id: "aud-count",
-            title: "মাসিক/বাৎসরিক কাউন্ট",
+            id: "aud-proc",
+            title: "অডিট ও Cut-off প্রসিডিউর",
             html: `
-              <h2>ফিজিক্যাল স্টক টেকিং (Physical Stock Taking)</h2>
-              <ul class="clean-list">
-                <li><strong>Periodic Count:</strong> প্রতি মাসের শেষে বা বছরে একবার স্টোরের সব কার্যক্রম সাময়িক বন্ধ (Cut-off) রেখে সব আইটেম গণনা করা।</li>
-                <li><strong>Cycle Counting:</strong> স্টোর বন্ধ না রেখে প্রতিদিন নির্দিষ্ট ক্যাটাগরির ২০-৩০টি আইটেম গণনা করে পুরো বছরে একাধিকবার পুরো স্টোর যাচাই করা।</li>
-              </ul>`
+              <h2>ফিজিক্যাল স্টক অডিটের ধাপসমূহ</h2>
+              <ol class="clean-list">
+                <li><strong>Cut-off ঘোষণা:</strong> অডিট শুরুর আগে নির্দিষ্ট সময়ের পর সব GRN, Issue ও Return এন্ট্রি সাময়িক বন্ধ রাখুন যাতে চলমান ট্রানজ্যাকশনের কারণে হিসাব গরমিল না হয়।</li>
+                <li><strong>Blind Count:</strong> অডিট টিমকে সিস্টেম ব্যালেন্স না দেখিয়ে শুধু আইটেম কোড ও লোকেশন লিস্ট দিন (Blind Count Sheet), যাতে তারা সত্যিকারের ফিজিক্যাল সংখ্যা গণনা করে লেখেন।</li>
+                <li><strong>Recount & Variance Check:</strong> সিস্টেম স্টক ও ফিজিক্যাল স্টকের মধ্যে পার্থক্য দেখা দিলে দ্বিতীয়বার ভিন্ন টিম দিয়ে পুনঃগণনা (Recount) করান।</li>
+              </ol>`
           },
           {
-            id: "aud-var",
-            title: "ভ্যারিয়েন্স বিশ্লেষণ",
+            id: "aud-kpi",
+            title: "স্টোর ও ওয়্যারহাউজ KPI সমূহ",
             html: `
-              <h2>ভ্যারিয়েন্স (Variance) বিশ্লেষণ</h2>
-              <ul class="clean-list">
-                <li><code>Variance = Physical Stock (বাস্তব মজুদ) - Book/System Stock (খাতার হিসাব)</code></li>
-                <li>ঘাটতি (Shortage) বা উদ্বৃত্ত (Excess) দেখা দিলে এন্ট্রি ভুল, ইউনিট কনভার্সন ভুল (যেমন কেজি বনাম লিটার), নাকি বাষ্পীভবন/হ্যান্ডলিং লস হয়েছে তা খুঁজে বের করুন।</li>
-              </ul>`
-          },
-          {
-            id: "aud-rec",
-            title: "রিকনসিলিয়েশন",
-            html: `
-              <h2>স্টক রিকনসিলিয়েশন (Reconciliation)</h2>
-              <ul class="clean-list">
-                <li>অডিট টিম, অ্যাকাউন্টস এবং স্টোর ম্যানেজারের যৌথ স্বাক্ষরে <strong>Stock Reconciliation Report</strong> তৈরি করুন।</li>
-                <li>ম্যানেজমেন্টের অনুমোদন সাপেক্ষে সফটওয়্যারে Adjustment Entry দিয়ে বুক ব্যালেন্স ও ফিজিক্যাল ব্যালেন্স সমান করুন।</li>
-              </ul>`
+              <h2>গুরুত্বপূর্ণ Store & Inventory KPI (সূত্রসহ)</h2>
+              <table class="doc-table">
+                <thead><tr><th>KPI-এর নাম</th><th>সূত্র (Formula)</th><th>আদর্শ মান ও গুরুত্ব</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Inventory Accuracy %</strong></td><td><code>(সঠিক ম্যাচ হওয়া আইটেম ÷ মোট গণনাকৃত আইটেম) × ১০০</code></td><td>৯৯%+ থাকা উচিত; এটি স্টোর রেকর্ডের বিশ্বাসযোগ্যতা প্রমাণ করে।</td></tr>
+                  <tr><td><strong>Inventory Turnover Ratio</strong></td><td><code>Cost of Goods Sold (COGS) ÷ Average Inventory</code></td><td>বেশি হলে বোঝায় মাল দ্রুত ব্যবহৃত হচ্ছে ও ক্যাশ আটকে থাকছে না।</td></tr>
+                  <tr><td><strong>Dock-to-Stock Time</strong></td><td><code>মাল র‍্যাকে তোলার সময় − গেটে গাড়ি পৌঁছানোর সময়</code></td><td>কম হওয়া ভালো (সাধারণত ২৪ ঘণ্টার মধ্যে QC ও বিনিং শেষ হওয়া উচিত)।</td></tr>
+                  <tr><td><strong>Dead Stock %</strong></td><td><code>(১২ মাস অব্যবহৃত মালের মূল্য ÷ মোট ইনভেন্টরি মূল্য) × ১০০</code></td><td>২%–৩%-এর নিচে রাখা উচিত।</td></tr>
+                </tbody>
+              </table>`
           }
         ]
       }
@@ -954,121 +939,91 @@ const portalData = [
   },
   {
     id: "inventory",
-    title: "৪. Inventory & Methods",
+    title: "৪. Inventory Models & Tools",
     subTabs: [
       {
+        id: "classification",
+        title: "ABC, VED & FSN Analysis",
+        upTabs: [
+          {
+            id: "cls-abc",
+            title: "ABC Analysis (মূল্যভিত্তিক)",
+            html: `
+              <h2>ABC Analysis (Pareto 80/20 Principle)</h2>
+              <p>বার্ষিক ব্যবহারের আর্থিক মূল্যের (Annual Consumption Value = Annual Usage × Unit Price) ওপর ভিত্তি করে স্টোরের সব আইটেমকে ৩ ভাগে ভাগ করা হয়:</p>
+              <table class="doc-table">
+                <thead><tr><th>ক্যাটাগরি</th><th>মোট আইটেমের %</th><th>মোট আর্থিক মূল্যের %</th><th>নিয়ন্ত্রণ কৌশল</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>A-Class (অত্যন্ত মূল্যবান)</strong></td><td>প্রায় ১০% – ১৫%</td><td>প্রায় ৭০% – ৮০%</td><td>কঠোর নিয়ন্ত্রণ, সাপ্তাহিক সাইকেল কাউন্ট, কম সেফটি স্টক ও ঘন ঘন অর্ডার।</td></tr>
+                  <tr><td><strong>B-Class (মাঝারি মূল্যবান)</strong></td><td>প্রায় ২০% – ২৫%</td><td>প্রায় ১৫% – ২০%</td><td>মাঝারি নিয়ন্ত্রণ, মাসিক রিভিউ ও স্ট্যান্ডার্ড Re-order লেভেল।</td></tr>
+                  <tr><td><strong>C-Class (কম মূল্যবান)</strong></td><td>প্রায় ৬০% – ৭০%</td><td>প্রায় ৫% – ১০%</td><td>সহজ নিয়ন্ত্রণ (যেমন নাট-বল্টু, স্টেশনারি), একসাথে বেশি পরিমাণে কিনে রাখা।</td></tr>
+                </tbody>
+              </table>`
+          },
+          {
+            id: "cls-ved",
+            title: "VED Analysis (গুরুত্বভিত্তিক)",
+            html: `
+              <h2>VED Analysis (ইঞ্জিনিয়ারিং ও স্পেয়ার পার্টস স্টোরের জন্য)</h2>
+              <ul class="clean-list">
+                <li><strong>V — Vital (অত্যাবশ্যকীয়):</strong> যে পার্টস না থাকলে পুরো প্রোডাকশন লাইন বা প্ল্যান্ট বন্ধ হয়ে যাবে (যেমন বয়লার ফিড পাম্প সিল বা মেইন মোটর বিয়ারিং)। এর স্টক কখনোই শূন্য হতে দেওয়া যাবে না।</li>
+                <li><strong>E — Essential (প্রয়োজনীয়):</strong> যেটি না থাকলে সাময়িক বিকল্প ব্যবস্থায় কাজ চালানো যায়, কিন্তু দ্রুত সংগ্রহ করা জরুরি।</li>
+                <li><strong>D — Desirable (সাধারণ):</strong> যেটি না থাকলে উৎপাদনে তাৎক্ষণিক কোনো বিঘ্ন ঘটে না।</li>
+              </ul>`
+          },
+          {
+            id: "cls-fsn",
+            title: "FSN Analysis (গতিভিত্তিক)",
+            html: `
+              <h2>FSN Analysis (ব্যবহারের গতির ওপর ভিত্তি করে)</h2>
+              <ul class="clean-list">
+                <li><strong>F — Fast-Moving:</strong> যেসব আইটেম প্রতি সপ্তাহে বা মাসে নিয়মিত ইস্যু হয়।</li>
+                <li><strong>S — Slow-Moving:</strong> যেসব আইটেম গত ৩–৬ মাসে মাত্র ১–২ বার ইস্যু হয়েছে।</li>
+                <li><strong>N — Non-Moving (Dead Stock):</strong> যেসব আইটেম গত ৬–১২ মাসে একবারও ইস্যু হয়নি।</li>
+              </ul>`
+          }
+        ]
+      },
+      {
         id: "methods",
-        title: "Issuing Methods",
+        title: "FIFO, FEFO & Valuation",
         upTabs: [
           {
-            id: "met-fifo",
-            title: "FIFO",
+            id: "met-comp",
+            title: "FIFO vs FEFO vs Weighted Average",
             html: `
-              <h2>FIFO (First-In, First-Out) পদ্ধতি</h2>
-              <p><strong>সংজ্ঞা:</strong> যে মালামাল স্টোরে সবার আগে প্রবেশ করেছে, তা সবার আগে প্রোডাকশন বা বিক্রির জন্য ইস্যু করার পদ্ধতি।</p>
+              <h2>ইনভেন্টরি ইস্যু ও ভ্যালুয়েশন পদ্ধতি</h2>
               <ul class="clean-list">
-                <li><strong>কোথায় ব্যবহৃত হয়:</strong> প্যাকিং ম্যাটেরিয়াল, জেনারেল স্টোর, হার্ডওয়্যার, ফেব্রিক ও সাধারণ কাঁচামাল।</li>
-                <li><strong>সুবিধা:</strong> পুরনো মাল জমে নষ্ট হওয়ার ঝুঁকি থাকে না এবং ইনভেন্টরি ভ্যালুয়েশন বর্তমান বাজারদরের কাছাকাছি থাকে।</li>
+                <li><strong>FIFO (First-In, First-Out):</strong> আগে আসা মাল আগে ইস্যু। সাধারণ কাঁচামাল, প্যাকিং ও হার্ডওয়্যারে ব্যবহৃত হয়।</li>
+                <li><strong>FEFO (First-Expired, First-Out):</strong> আগে মেয়াদ শেষ হওয়া মাল আগে ইস্যু। কেমিক্যাল, ল্যাব রিএজেন্ট, ফুড ও ফার্মাসিউটিক্যালস স্টোরে বাধ্যতামূলক।</li>
+                <li><strong>Weighted Average Cost (WAC):</strong> অ্যাকাউন্টিংয়ে স্টক ভ্যালুয়েশনের জন্য সবচেয়ে জনপ্রিয় পদ্ধতি:<br/>
+                <code>Weighted Average Rate = (পূর্বের স্টকের মোট মূল্য + নতুন ক্রয়ের মোট মূল্য) ÷ (পূর্বের পরিমাণ + নতুন পরিমাণ)</code></li>
               </ul>`
           },
           {
-            id: "met-fefo",
-            title: "FEFO",
+            id: "met-bin",
+            title: "BIN Card vs Stock Ledger",
             html: `
-              <h2>FEFO (First-Expired, First-Out) পদ্ধতি</h2>
-              <p><strong>সংজ্ঞা:</strong> ক্রয়ের তারিখ যাই হোক না কেন, যে পণ্যের <strong>মেয়াদ (Expiry Date)</strong> সবার আগে শেষ হবে তা সবার আগে ইস্যু করার নিয়ম।</p>
-              <ul class="clean-list">
-                <li><strong>কোথায় ব্যবহৃত হয়:</strong> কেমিক্যাল ইন্ডাস্ট্রি, ফার্মাসিউটিক্যালস, ফুড ও বেভারেজ এবং ল্যাব রিএজেন্ট।</li>
-                <li><strong>উদাহরণ:</strong> জানুয়ারিতে কেনা কেমিক্যালের মেয়াদ ডিসেম্বর পর্যন্ত, কিন্তু ফেব্রুয়ারিতে কেনা ব্যাচের মেয়াদ আগস্ট পর্যন্ত হলে—ফেব্রুয়ারির ব্যাচটি আগে ইস্যু করতে হবে।</li>
-              </ul>`
-          },
-          {
-            id: "met-lifo",
-            title: "LIFO (তুলনা ও ব্যবহার)",
-            html: `
-              <h2>LIFO (Last-In, First-Out) ও পদ্ধতিগুলোর তুলনা</h2>
-              <p><strong>সংজ্ঞা:</strong> সবার শেষে আসা মালামাল সবার আগে ইস্যু করা। বাল্ক স্তূপীকৃত পণ্য (যেমন কয়লা, বালু বা পাথর) ছাড়া সাধারণ ম্যানুফ্যাকচারিং স্টোরে এটি ব্যবহৃত হয় না।</p>
+              <h2>BIN Card এবং Stock Ledger-এর তুলনামূলক চিত্র</h2>
               <table class="doc-table">
-                <thead>
-                  <tr><th>বৈশিষ্ট্য</th><th>FIFO</th><th>FEFO</th><th>LIFO</th></tr>
-                </thead>
+                <thead><tr><th>বৈশিষ্ট্য</th><th>BIN Card</th><th>Stock Register / Store Ledger</th></tr></thead>
                 <tbody>
-                  <tr><td>ভিত্তি</td><td>গ্রহণের তারিখ (Receiving Date)</td><td>মেয়াদোত্তীর্ণের তারিখ (Expiry Date)</td><td>সর্বশেষ গ্রহণের তারিখ</td></tr>
-                  <tr><td>প্রধান ক্ষেত্র</td><td>সাধারণ ও যান্ত্রিক স্টোর</td><td>কেমিক্যাল, ফুড ও ওষুধ</td><td>বাল্ক স্তূপ পণ্য (খুব সীমিত)</td></tr>
-                  <tr><td>অপচয় রোধ</td><td>মাঝারি থেকে উচ্চ</td><td>সর্বোচ্চ কার্যকর</td><td>পুরনো মাল নষ্টের ঝুঁকি বেশি</td></tr>
+                  <tr><td>অবস্থান</td><td>র‍্যাক বা পণ্যের সাথে ঝুলানো থাকে</td><td>স্টোর অফিস / ERP সফটওয়্যার / অ্যাকাউন্টস</td></tr>
+                  <tr><td>তথ্যের পরিধি</td><td>শুধু পরিমাণ (Qty: In, Out, Balance)</td><td>পরিমাণ + একক দর (Rate) + মোট মূল্য (Value)</td></tr>
+                  <tr><td>এন্ট্রি সময়</td><td>প্রতিটি ফিজিক্যাল মুভমেন্টের সাথে সাথে</td><td>GRN ও Issue ভাউচার পোস্টিংয়ের সময়</td></tr>
                 </tbody>
               </table>`
           }
         ]
       },
       {
-        id: "levels",
-        title: "Stock Control Levels",
+        id: "calculator",
+        title: "🧮 লাইভ ইনভেন্টরি ক্যালকুলেটর",
         upTabs: [
           {
-            id: "lvl-rol",
-            title: "Re-order Level",
-            html: `
-              <h2>Re-order Level (ROL) নির্ণয়</h2>
-              <p>স্টকের মজুদ যে পর্যায়ে নেমে আসলে নতুন করে ক্রয়ের অর্ডার (PR/PO) দিতে হয়, তাকে <strong>Re-order Level</strong> বলে।</p>
-              <div class="card" style="background:#f0f9ff; border-color:#bae6fd;">
-                <strong>সূত্র:</strong> <span class="en">Re-order Level = (Maximum Daily Usage × Maximum Lead Time) + Safety Stock</span><br/>
-                <em>উদাহরণ:</em> প্রতিদিন সর্বোচ্চ ৫০ কেজি কেমিক্যাল লাগে এবং অর্ডার দেওয়ার পর মাল আসতে সর্বোচ্চ ১০ দিন লাগে, আর সেফটি স্টক ২০০ কেজি। তাহলে ROL = (৫০ × ১০) + ২০০ = ৭০০ কেজি। স্টক ৭০০ কেজিতে নামলেই অর্ডার দিতে হবে।
-              </div>`
-          },
-          {
-            id: "lvl-safety",
-            title: "Safety Stock",
-            html: `
-              <h2>Safety Stock / Buffer Stock</h2>
-              <p>হঠাৎ উৎপাদন বেড়ে গেলে বা সাপ্লায়ারের ডেলিভারি দেরি হলে উৎপাদন যেন বন্ধ না হয়, সেজন্য অতিরিক্ত যে ন্যূনতম মজুদ রাখা হয় তাকে <strong>Safety Stock</strong> বলে।</p>
-              <ul class="clean-list">
-                <li><strong>সূত্র:</strong> <span class="en">Safety Stock = (Max Daily Usage × Max Lead Time) - (Average Daily Usage × Average Lead Time)</span></li>
-              </ul>`
-          },
-          {
-            id: "lvl-dead",
-            title: "Dead / Slow-moving Stock",
-            html: `
-              <h2>Slow-moving ও Dead Stock ব্যবস্থাপনা</h2>
-              <ul class="clean-list">
-                <li><strong>Fast-moving:</strong> যেসব আইটেম প্রতি সপ্তাহে বা মাসে নিয়মিত ইস্যু হয়।</li>
-                <li><strong>Slow-moving:</strong> যেসব আইটেম গত ৩ থেকে ৬ মাসে খুব কম ব্যবহৃত হয়েছে।</li>
-                <li><strong>Non-moving / Dead Stock:</strong> যেসব আইটেম ৬-১২ মাস বা তার বেশি সময় ধরে একদমই ব্যবহৃত হয়নি (যেমন পুরনো মডেলের মেশিনের পার্টস)। এগুলো চিহ্নিত করে ম্যানেজমেন্টের অনুমোদনে নিলাম বা ডিসপোজাল করা উচিত যাতে স্টোরের জায়গা বাঁচে।</li>
-              </ul>`
-          }
-        ]
-      },
-      {
-        id: "valuation",
-        title: "Valuation & Tracking",
-        upTabs: [
-          {
-            id: "val-bin",
-            title: "BIN Card vs Stock Register",
-            html: `
-              <h2>BIN Card এবং Stock Register (Ledger)-এর পার্থক্য</h2>
-              <table class="doc-table">
-                <thead>
-                  <tr><th>তুলনার বিষয়</th><th>BIN Card</th><th>Stock Register / Store Ledger</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td>অবস্থান</td><td>স্টোরের ভেতরে প্রতিটি র‍্যাক বা পণ্যের সাথে ঝুলানো থাকে।</td><td>স্টোর অফিস বা অ্যাকাউন্টস ডিপার্টমেন্টে থাকে।</td></tr>
-                  <tr><td>তথ্যের ধরন</td><td>শুধুমাত্র পরিমাণ (Quantity: Receive, Issue, Balance) লেখা থাকে।</td><td>পরিমাণের পাশাপাশি পণ্যের দর (Rate) ও মোট মূল্য (Value) লেখা থাকে।</td></tr>
-                  <tr><td>কে আপডেট করেন</td><td>Store Keeper / Assistant</td><td>Store Executive / Accounts Officer</td></tr>
-                </tbody>
-              </table>`
-          },
-          {
-            id: "val-excel",
-            title: "এক্সেল/ERP ট্র্যাকিং ধারণা",
-            html: `
-              <h2>Microsoft Excel ও ERP-তে স্টক ট্র্যাকিং</h2>
-              <ul class="clean-list">
-                <li><strong>Opening Stock + Total Receive - Total Issue = Closing Stock</strong> — এই মূল লজিকে মাস্টার শিট তৈরি করতে হয়।</li>
-                <li>এক্সেলে <code>SUMIFS</code> ফর্মুলা ব্যবহার করে আলাদা <em>Receive Sheet</em> এবং <em>Issue Sheet</em> থেকে স্বয়ংক্রিয়ভাবে মাস্টার স্টক ব্যালেন্স আপডেট করা যায়।</li>
-                <li>Conditional Formatting ব্যবহার করে যেসব আইটেম <code>Closing Stock <= Re-order Level</code> সেগুলোকে লাল রঙে হাইলাইট রাখলে দ্রুত সিদ্ধান্ত নেওয়া সহজ হয়।</li>
-              </ul>`
+            id: "calc-tool",
+            title: "ROL, Safety Stock ও EOQ ক্যালকুলেটর",
+            isCalculator: true
           }
         ]
       }
@@ -1076,123 +1031,77 @@ const portalData = [
   },
   {
     id: "documents",
-    title: "৫. Documents & Formats",
+    title: "৫. Documents & Practice Reports",
     subTabs: [
       {
-        id: "doc-grn",
-        title: "GRN & MRR",
+        id: "doc-inbound",
+        title: "GRN & Purchase Requisition",
         upTabs: [
           {
-            id: "grn-def",
-            title: "সংজ্ঞা ও ব্যবহার",
-            html: `
-              <h2>GRN (Goods Received Note) ও MRR কী?</h2>
-              <p>সাপ্লায়ারের কাছ থেকে মালামাল বুঝে পাওয়ার পর এবং কোয়ালিটি চেক (QC) পাশ হওয়ার পর স্টোর ডিপার্টমেন্ট যে অফিসিয়াল রসিদ তৈরি করে তাকে <strong>GRN</strong> বলে। অ্যাকাউন্টস বিভাগ এই GRN ও চালান মিলিয়ে সাপ্লায়ারের বিল পরিশোধ করে।</p>`
-          },
-          {
-            id: "grn-format",
-            title: "নমুনা টেবিল/ফরম্যাট",
+            id: "tpl-grn",
+            title: "1. GRN Report (PDF/XLSX)",
             isTemplate: true,
             templateKey: "grn"
           },
           {
-            id: "grn-check",
-            title: "ভুল এড়ানোর চেকলিস্ট",
-            html: `
-              <h2>GRN তৈরিতে ভুল এড়ানোর চেকলিস্ট</h2>
-              <ul class="clean-list">
-                <li>QC অনুমোদন স্বাক্ষর ছাড়া কখনোই GRN ফাইনাল করবেন না।</li>
-                <li>একই চালানের বিপরীতে যেন ডাবল GRN এন্ট্রি না হয় সেজন্য চালান নম্বর ইউনিক চেক করুন।</li>
-                <li>পরিমাপের একক (Unit: Kg, Litre, Pcs, Drum) PO-এর সাথে হুবহু মিলিয়ে লিখুন।</li>
-              </ul>`
+            id: "tpl-pr",
+            title: "2. Purchase Requisition (PR)",
+            isTemplate: true,
+            templateKey: "pr"
           }
         ]
       },
       {
-        id: "doc-bin",
-        title: "BIN Card & Ledger",
+        id: "doc-control",
+        title: "BIN Card & Requisition Issue",
         upTabs: [
           {
-            id: "bin-def",
-            title: "সংজ্ঞা ও ব্যবহার",
-            html: `
-              <h2>BIN Card ও Stock Ledger-এর ব্যবহার</h2>
-              <p><strong>BIN Card</strong> হলো র‍্যাক-ভিত্তিক তাৎক্ষণিক হিসাব কার্ড। স্টোর অডিটররা প্রথমেই র‍্যাকের মালামাল গুনে বিন কার্ডের ব্যালেন্সের সাথে মিলিয়ে দেখেন।</p>`
-          },
-          {
-            id: "bin-format",
-            title: "নমুনা টেবিল/ফরম্যাট",
+            id: "tpl-bin",
+            title: "3. Store BIN Card (PDF/XLSX)",
             isTemplate: true,
             templateKey: "bincard"
           },
           {
-            id: "bin-check",
-            title: "ভুল এড়ানোর চেকলিস্ট",
-            html: `
-              <h2>BIN Card রক্ষণাবেক্ষণের চেকলিস্ট</h2>
-              <ul class="clean-list">
-                <li>মালামাল র‍্যাকে তোলা বা নামানোর সাথে সাথেই এন্ট্রি দিন; দিনের শেষের জন্য জমিয়ে রাখবেন না।</li>
-                <li>কাটাকাটি বা ওভাররাইটিং করবেন না; ভুল হলে এক দাগে কেটে পাশে ইনিশিয়াল স্বাক্ষর দিন।</li>
-              </ul>`
-          }
-        ]
-      },
-      {
-        id: "doc-req",
-        title: "Requisition & Issue",
-        upTabs: [
-          {
-            id: "req-def",
-            title: "সংজ্ঞা ও ব্যবহার",
-            html: `
-              <h2>Material Requisition & Issue Register</h2>
-              <p>প্রোডাকশন বা মেইনটেন্যান্স বিভাগ যে ফরমের মাধ্যমে স্টোর থেকে কাঁচামাল বা পার্টস চায় তা হলো <strong>Material Requisition (MR)</strong>, এবং স্টোর তা সরবরাহ করে <strong>Issue Register</strong>-এ লিপিবদ্ধ করে।</p>`
-          },
-          {
-            id: "req-format",
-            title: "নমুনা টেবিল/ফরম্যাট",
+            id: "tpl-req",
+            title: "4. Material Requisition & Issue",
             isTemplate: true,
             templateKey: "requisition"
-          },
-          {
-            id: "req-check",
-            title: "ভুল এড়ানোর চেকলিস্ট",
-            html: `
-              <h2>ইস্যু করার সময় করণীয় চেকলিস্ট</h2>
-              <ul class="clean-list">
-                <li>রিকুইজিশন ফরমে বিভাগীয় প্রধানের অনুমোদন স্বাক্ষর আছে কি না নিশ্চিত করুন।</li>
-                <li>ব্যাচ নম্বর ও মেয়াদ যাচাই করে FEFO/FIFO অনুসরণ করুন।</li>
-                <li>গ্রহণকারীর নাম, আইডি ও স্বাক্ষর ছাড়া মাল হস্তান্তর করবেন না।</li>
-              </ul>`
           }
         ]
       },
       {
-        id: "doc-gate",
-        title: "Gate Pass & Stock Report",
+        id: "doc-dispatch",
+        title: "Gate Pass & Stock Valuation",
         upTabs: [
           {
-            id: "gate-def",
-            title: "সংজ্ঞা ও ব্যবহার",
-            html: `
-              <h2>Gate Pass ও Daily/Monthly Stock Report</h2>
-              <p>ফ্যাক্টরির বাইরে কোনো মালামাল গেলে <strong>Gate Pass</strong> বাধ্যতামূলক। আর ম্যানেজমেন্টকে স্টকের সার্বিক অবস্থা জানাতে <strong>Stock Valuation & Summary Report</strong> তৈরি করা হয়।</p>`
+            id: "tpl-gate",
+            title: "5. Gate Pass (RGP / NRGP)",
+            isTemplate: true,
+            templateKey: "gatepass"
           },
           {
-            id: "gate-format",
-            title: "নমুনা টেবিল/ফরম্যাট",
+            id: "tpl-stock",
+            title: "6. Monthly Stock Valuation Report",
             isTemplate: true,
             templateKey: "stockreport"
+          }
+        ]
+      },
+      {
+        id: "doc-audit-chem",
+        title: "Audit & Chemical Logbook",
+        upTabs: [
+          {
+            id: "tpl-audit",
+            title: "7. Stock Audit & Variance Sheet",
+            isTemplate: true,
+            templateKey: "audit"
           },
           {
-            id: "gate-check",
-            title: "ভুল এড়ানোর চেকলিস্ট",
-            html: `
-              <h2>গেট পাস ও স্টক রিপোর্ট চেকলিস্ট</h2>
-              <ul class="clean-list">
-                <li>Returnable Gate Pass (যেমন মেরামতের জন্য পাঠানো মোটর বা খালি সিলিন্ডার) ফেরত আসার নির্ধারিত তারিখ ট্র্যাক করুন।</li>
-                <li>স্টক রিপোর্টে Opening + Receive - Issue = Closing সূত্রটি নির্ভুল আছে কি না তা ভেরিফাই করুন।</li>
-              </ul>`
+            id: "tpl-chemlog",
+            title: "8. Chemical Temp & MSDS Log",
+            isTemplate: true,
+            templateKey: "chemlog"
           }
         ]
       }
@@ -1203,92 +1112,67 @@ const portalData = [
     title: "৬. Store Types & Safety",
     subTabs: [
       {
-        id: "rm-fg",
-        title: "RM & FG Store",
+        id: "rm-fg-eng",
+        title: "RM, FG, Engineering & Packaging",
         upTabs: [
           {
-            id: "rm-guide",
-            title: "Raw Material সংরক্ষণ",
+            id: "st-rmfg",
+            title: "Raw Material & Finished Goods",
             html: `
-              <h2>Raw Material (RM) Store ব্যবস্থাপনা</h2>
+              <h2>Raw Material (RM) ও Finished Goods (FG) Store গাইডলাইন</h2>
               <ul class="clean-list">
-                <li>কাঁচামালকে ধরন অনুযায়ী আলাদা জোনে রাখুন (যেমন: লিকুইড ড্রাম জোন, পাউডার ব্যাগ জোন)।</li>
-                <li>বস্তা বা ড্রাম কখনোই সরাসরি দেয়ালের সাথে ঠেকিয়ে রাখবেন না; দেয়াল থেকে অন্তত ১.৫ থেকে ২ ফুট জায়গা ফাঁকা রাখুন যাতে বাতাস চলাচল ও পরিদর্শন করা যায়।</li>
+                <li><strong>প্যালেট ও দেয়ালের দূরত্ব:</strong> মেঝের আর্দ্রতা থেকে বাঁচাতে প্যালেট ব্যবহার করুন এবং দেয়াল থেকে অন্তত ১.৫–২ ফুট ফাঁকা রাখুন যাতে বাতাস চলাচল ও পরিদর্শন করা যায়।</li>
+                <li><strong>ব্যাচ সেগ্রিগেশন:</strong> আলাদা ব্যাচ বা লটের কাঁচামাল কখনোই এক প্যালেটে মিশিয়ে রাখবেন না।</li>
+                <li><strong>FG ডিসপ্যাচ জোন:</strong> কাস্টমার অর্ডার অনুযায়ী ডেলিভারির জন্য প্রস্তুত পণ্য আলাদা প্যাকিং ও সিল করে Staging Zone-এ রাখুন।</li>
               </ul>`
           },
           {
-            id: "fg-guide",
-            title: "Finished Goods সংরক্ষণ",
+            id: "st-engpkg",
+            title: "Engineering & Packaging Store",
             html: `
-              <h2>Finished Goods (FG) Store ব্যবস্থাপনা</h2>
+              <h2>Engineering Spare Parts ও Packaging Store</h2>
               <ul class="clean-list">
-                <li>উৎপাদিত পণ্য প্যাকেজিং ও QC ছাড়পত্র পাওয়ার পর ব্যাচ ও উৎপাদন তারিখ অনুযায়ী সাজান।</li>
-                <li>ডেলিভারি লোডিং বে (Loading Bay)-এর কাছে ডিসপ্যাচ রেডি জোন আলাদা মার্কিং করে রাখুন।</li>
-              </ul>`
-          }
-        ]
-      },
-      {
-        id: "eng-pkg",
-        title: "Engineering & Packaging",
-        upTabs: [
-          {
-            id: "eng-guide",
-            title: "স্পেয়ার পার্টস ও টুলস",
-            html: `
-              <h2>Engineering / General Store</h2>
-              <ul class="clean-list">
-                <li>বিয়ারিং, ভালভ, মোটর, বেল্ট, নাট-বল্টু ও ইলেকট্রিক্যাল পার্টস ছোট ড্রয়ার বা পিজিয়ন-হোল (Pigeon-hole) র‍্যাকে সাইজ ও পার্ট নম্বর অনুযায়ী রাখুন।</li>
-                <li>মরিচা রোধ করতে মেটাল পার্টসে অ্যান্টি-রাস্ট অয়েল ও সিলিকা জেল ব্যবহার করুন।</li>
-              </ul>`
-          },
-          {
-            id: "pkg-guide",
-            title: "প্যাকিং ম্যাটেরিয়াল",
-            html: `
-              <h2>Packaging Store</h2>
-              <ul class="clean-list">
-                <li>কার্টন বক্স, লেবেল, প্রিন্টেড ফয়েল ও প্লাস্টিক বোতল আর্দ্রতা ও ইঁদুর/পোকামাকড় মুক্ত শুষ্ক স্থানে সংরক্ষণ করুন।</li>
-                <li>কার্টন অতিরিক্ত উঁচু করে স্তূপ করবেন না, এতে নিচের কার্টন চ্যাপ্টা হয়ে নষ্ট হতে পারে।</li>
+                <li><strong>Engineering Store:</strong> বিয়ারিং, ভালভ, সেন্সর, মোটর ও ফাস্টেনার পার্ট নম্বর অনুযায়ী ক্যাটালগ করে রাখুন। মরিচা রোধে VCI পেপার বা অ্যান্টি-রাস্ট স্প্রে ব্যবহার করুন।</li>
+                <li><strong>Packaging Store:</strong> কার্টন, লেবেল, ফয়েল ও বোতল শুষ্ক ও কীটপতঙ্গমুক্ত (Pest-free) পরিবেশে রাখুন।</li>
               </ul>`
           }
         ]
       },
       {
         id: "chem-safety",
-        title: "Chemical & Safety",
+        title: "Chemical Storage & Safety",
         upTabs: [
           {
-            id: "chem-storage",
-            title: "কেমিক্যাল স্টোরেজ",
+            id: "chem-compat",
+            title: "Chemical Compatibility ও সংরক্ষণ",
             html: `
-              <h2>Chemical & Hazardous Material সংরক্ষণ নিয়মাবলি</h2>
+              <h2>কেমিক্যাল স্টোরেজ ও পৃথকীকরণ নিয়মাবলি (Compatibility Matrix)</h2>
+              <div class="warn-box">
+                <strong>সতর্কতা:</strong> অসঙ্গতিপূর্ণ (Incompatible) কেমিক্যাল পাশাপাশি রাখলে লিকেজ বা দুর্ঘটনায় বিষাক্ত গ্যাস তৈরি বা বিস্ফোরণ ঘটতে পারে।
+              </div>
+              <table class="doc-table">
+                <thead><tr><th>কেমিক্যাল গ্রুপ</th><th>উদাহরণ</th><th>যার সাথে রাখা যাবে না (Keep Away From)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Acids (অ্যাসিড)</strong></td><td>Sulfuric, Hydrochloric, Acetic Acid</td><td>Alkalis (Caustic Soda), Oxidizers, Cyanides</td></tr>
+                  <tr><td><strong>Alkalis / Bases (ক্ষার)</strong></td><td>Sodium Hydroxide, Potassium Hydroxide, Ammonia</td><td>Acids, Flammable Liquids</td></tr>
+                  <tr><td><strong>Flammable Liquids (দাহ্য তরল)</strong></td><td>Ethanol, IPA, Acetone, Solvents</td><td>Oxidizers, Acids, তাপ বা আগুনের উৎস</td></tr>
+                  <tr><td><strong>Oxidizers (জারক পদার্থ)</strong></td><td>Hydrogen Peroxide, Sodium Hypochlorite</td><td>Flammable Liquids, Organic Materials, Acids</td></tr>
+                </tbody>
+              </table>
               <ul class="clean-list">
-                <li><strong>SDS / MSDS সংরক্ষণ:</strong> প্রতিটি কেমিক্যালের Safety Data Sheet (MSDS) স্টোরের ফাইল ও দৃশ্যমান বোর্ডে রাখুন।</li>
-                <li><strong>Chemical Compatibility (পৃথকীকরণ):</strong> অ্যাসিড ও ক্ষার (Acid & Alkali), কিংবা দাহ্য তরল (Flammable) ও অক্সিডাইজার কখনোই পাশাপাশি রাখবেন না।</li>
-                <li><strong>Secondary Containment:</strong> লিকুইড কেমিক্যাল ড্রামের নিচে <strong>Spill Pallet / Bund Wall</strong> ব্যবহার করুন যাতে ড্রাম লিক হলেও কেমিক্যাল মেঝেতে ছড়িয়ে না পড়ে।</li>
-                <li>পর্যাপ্ত ভেন্টিলেশন বা এক্সহস্ট ফ্যান চালু রাখুন যাতে বিষাক্ত বাষ্প জমে না থাকে।</li>
+                <li><strong>Secondary Containment:</strong> লিকুইড কেমিক্যাল ড্রাম সবসময় <strong>Spill Containment Pallet</strong> বা কংক্রিটের Bund Wall-এর ভেতরে রাখুন (যা বড় ড্রামের ১১০% ধারণক্ষমতাসম্পন্ন হবে)।</li>
+                <li><strong>MSDS / SDS ফাইল:</strong> প্রতিটি কেমিক্যালের ১৬-সেকশনের Safety Data Sheet বাংলা ও ইংরেজিতে স্টোরের প্রবেশপথে সংরক্ষণ করুন।</li>
               </ul>`
           },
           {
             id: "chem-ppe",
-            title: "ফায়ার ও PPE",
+            title: "PPE, Fire Safety ও Spill Kit",
             html: `
-              <h2>অগ্নিনির্বাপণ ও ব্যক্তিগত সুরক্ষা সরঞ্জাম (PPE)</h2>
+              <h2>ইমার্জেন্সি রেসপন্স, PPE ও অগ্নিনির্বাপণ</h2>
               <ul class="clean-list">
-                <li><strong>PPE:</strong> কেমিক্যাল স্টোরে প্রবেশের সময় কেমিক্যাল রেজিস্ট্যান্ট গ্লাভস, সেফটি গগলস, এপ্রোন ও সেফটি শু পরা বাধ্যতামূলক।</li>
-                <li><strong>Fire Extinguisher:</strong> স্টোরের প্রবেশপথে ও ভেতরে সঠিক ধরনের অগ্নিনির্বাপক যন্ত্র (ABC Dry Powder, CO2) রাখুন এবং প্রতি মাসে প্রেসার গেজ চেক করুন।</li>
-                <li><strong>Eye Wash & Safety Shower:</strong> কেমিক্যাল স্টোরের ঠিক বাইরে ইমার্জেন্সি আই-ওয়াশ স্টেশন ও সেফটি শাওয়ার সচল রাখুন।</li>
-              </ul>`
-          },
-          {
-            id: "chem-spill",
-            title: "স্পিল ও ইমার্জেন্সি রেসপন্স",
-            html: `
-              <h2>কেমিক্যাল স্পিল (Spill) ও জরুরি করণীয়</h2>
-              <ul class="clean-list">
-                <li>স্টোরে সবসময় <strong>Chemical Spill Kit</strong> (শোষণকারী প্যাড, শুকনো বালি, নিউট্রালাইজার, পলি ব্যাগ ও PPE) প্রস্তুত রাখুন।</li>
-                <li>কোনো কেমিক্যাল ছড়িয়ে পড়লে প্রথমে এলাকাটি কর্ডন (Cordon) করে অন্যদের দূরে সরিয়ে দিন, ভেন্টিলেশন বাড়ান এবং MSDS নির্দেশনা অনুযায়ী স্পিল পরিষ্কার করুন।</li>
+                <li><strong>PPE:</strong> কেমিক্যাল হ্যান্ডলিংয়ের সময় Nitrile/Neoprene গ্লাভস, Chemical Splash Goggles, PVC এপ্রোন, রেসপিরেটর মাস্ক ও সেফটি শু পরিধান করুন।</li>
+                <li><strong>Fire Extinguisher নির্বাচন:</strong> সাধারণ কাগজ/কাঠের আগুনে <strong>Class A</strong>, দাহ্য তরল/কেমিক্যালে <strong>Class B (Foam / CO2 / ABC Dry Powder)</strong> এবং বৈদ্যুতিক আগুনে <strong>CO2 / Class C</strong> ব্যবহার করুন।</li>
+                <li><strong>Spill Kit ও Eye Wash:</strong> স্টোরে সবসময় Absorbent Pads, শুকনো বালি, পলি ব্যাগসহ Spill Kit এবং স্টোরের বাইরে সচল Emergency Eye Wash ও Safety Shower রাখুন।</li>
               </ul>`
           }
         ]
@@ -1298,86 +1182,156 @@ const portalData = [
 ];
 
 // ==========================================
-// 2. INTERACTIVE PRACTICE TEMPLATES (PDF & XLSX)
+// 2. 8 FULL INTERACTIVE REPORT TEMPLATES (PDF & XLSX)
 // ==========================================
 const reportTemplates = {
   grn: {
     title: "GOODS RECEIVED NOTE (GRN)",
-    subtitle: "Store Department — Material Receiving & Inspection Record",
+    subtitle: "Store Department — Inbound Material Receiving & QC Verification Record",
     filename: "GRN_Report_Template",
     meta: [
-      { label: "GRN No:", value: "GRN-2026-0105" },
+      { label: "GRN No:", value: "GRN-2026-0142" },
       { label: "Date:", value: "27-11-2026" },
-      { label: "PO No:", value: "PO-2026-089" },
-      { label: "Supplier Name:", value: "Bengal Chemicals Ltd." },
-      { label: "Challan No:", value: "CH-4582" },
-      { label: "QC Report Ref:", value: "QC-PASS-312" }
+      { label: "PO No & Date:", value: "PO-2026-094 (20-11-2026)" },
+      { label: "Supplier Name:", value: "Bengal Industrial Chemicals Ltd." },
+      { label: "Challan / Mushak 6.3:", value: "CH-8841 / M6.3-229" },
+      { label: "QC Clearance Ref:", value: "QC-PASS-2026-410" }
     ],
-    headers: ["SL", "Item Code", "Material Description", "Unit", "PO Qty", "Received Qty", "Accepted Qty", "Batch / Lot No", "Remarks"],
+    headers: ["SL", "Item Code", "Material Description", "Unit", "PO Qty", "Challan Qty", "Received Qty", "Accepted Qty", "Rejected Qty", "Batch / Lot No", "Expiry Date"],
     rows: [
-      ["1", "RM-101", "Acetic Acid Glacial (99.8%)", "Kg", "1000", "1000", "1000", "B-2609A", "OK / Sealed Drum"],
-      ["2", "RM-104", "Sodium Hydroxide Flakes", "Kg", "500", "500", "500", "B-2611C", "Approved by QC"],
-      ["3", "PK-202", "HDPE Jerrycan 30L", "Pcs", "200", "200", "198", "L-88", "2 Pcs Damaged"]
+      ["1", "RM-101", "Acetic Acid Glacial (99.8%)", "Kg", "1000", "1000", "1000", "1000", "0", "B-2609A", "20-11-2028"],
+      ["2", "RM-104", "Sodium Hydroxide Flakes (99%)", "Kg", "500", "500", "500", "500", "0", "B-2611C", "15-10-2028"],
+      ["3", "PK-202", "HDPE Jerrycan 30L (Blue)", "Pcs", "200", "200", "200", "198", "2", "L-88", "N/A"]
+    ]
+  },
+  pr: {
+    title: "PURCHASE REQUISITION (PR)",
+    subtitle: "Store Inventory Replenishment Request (Re-order Level Triggered)",
+    filename: "Purchase_Requisition_Form",
+    meta: [
+      { label: "PR No:", value: "PR-2026-0318" },
+      { label: "Date:", value: "27-11-2026" },
+      { label: "Requested By Dept:", value: "Central Store Department" },
+      { label: "Priority:", value: "Urgent (Within 7 Days)" },
+      { label: "Cost Center:", value: "CC-STORE-01" },
+      { label: "Required Delivery Date:", value: "05-12-2026" }
+    ],
+    headers: ["SL", "Item Code", "Item Description & Spec", "Unit", "Current Stock", "Re-order Level", "Safety Stock", "Required Qty", "Est. Unit Rate", "Justification / Remarks"],
+    rows: [
+      ["1", "RM-104", "Sodium Hydroxide Flakes (99%)", "Kg", "250", "500", "200", "1000", "110", "Stock below ROL"],
+      ["2", "LAB-012", "Phenolphthalein Indicator AR", "Litre", "1.5", "3.0", "1.0", "5.0", "1450", "Monthly QC Lab Requirement"]
     ]
   },
   bincard: {
     title: "STORE BIN CARD",
     subtitle: "Rack-Level Real-Time Physical Stock Movement Card",
-    filename: "BIN_Card_Template",
+    filename: "Store_BIN_Card",
     meta: [
       { label: "Item Code:", value: "RM-101" },
       { label: "Item Name:", value: "Acetic Acid Glacial" },
-      { label: "Rack / Bin Location:", value: "Zone-C / R-02 / B-01" },
+      { label: "Location Code:", value: "RM-C-R02-S01-B01" },
       { label: "Unit:", value: "Kg" },
-      { label: "Minimum / Safety Stock:", value: "300 Kg" },
+      { label: "Safety Stock:", value: "300 Kg" },
       { label: "Re-order Level:", value: "500 Kg" }
     ],
-    headers: ["Date", "Ref / Voucher No", "Batch No", "Expiry Date", "Received (+)", "Issued (-)", "Balance Stock", "Keeper Sign"],
+    headers: ["Date", "Voucher / Ref No", "Batch / Lot No", "Expiry Date", "Received (+)", "Issued (-)", "Balance Stock", "Store Keeper Sign"],
     rows: [
       ["01-11-2026", "Opening Balance", "B-2605", "15-08-2027", "-", "-", "600", "M. Rahmat"],
       ["10-11-2026", "ISS-0412 (Prod)", "B-2605", "15-08-2027", "-", "250", "350", "M. Rahmat"],
-      ["27-11-2026", "GRN-0105 (Recv)", "B-2609A", "20-11-2027", "1000", "-", "1350", "M. Rahmat"]
+      ["27-11-2026", "GRN-0142 (Recv)", "B-2609A", "20-11-2028", "1000", "-", "1350", "M. Rahmat"]
     ]
   },
   requisition: {
     title: "MATERIAL REQUISITION & ISSUE VOUCHER",
-    subtitle: "Internal Department Material Request & Store Issue Record",
+    subtitle: "Internal Department Material Request & FEFO/FIFO Issue Record",
     filename: "Material_Requisition_Issue",
     meta: [
       { label: "Requisition No:", value: "MR-2026-0488" },
       { label: "Date:", value: "27-11-2026" },
-      { label: "Department:", value: "Production Line-02" },
-      { label: "Batch / Job No:", value: "JOB-774" },
-      { label: "Cost Center:", value: "CC-PROD-02" },
-      { label: "Issue Method:", value: "FEFO" }
+      { label: "Indenter Dept:", value: "Production Line-02" },
+      { label: "Batch / Job No:", value: "PROD-BATCH-774" },
+      { label: "Issue Method:", value: "FEFO" },
+      { label: "Receiver Name & ID:", value: "Md. Hasan (ID: 1042)" }
     ],
-    headers: ["SL", "Item Code", "Material Description", "Unit", "Required Qty", "Issued Qty", "Batch Issued", "Rack Location", "Remarks"],
+    headers: ["SL", "Item Code", "Material Description", "Unit", "Required Qty", "Issued Qty", "Batch Issued", "Expiry Date", "Rack Location", "Remarks"],
     rows: [
-      ["1", "RM-101", "Acetic Acid Glacial", "Kg", "150", "150", "B-2605", "Zone-C / R-02", "Oldest Expiry First"],
-      ["2", "RM-104", "Sodium Hydroxide Flakes", "Kg", "100", "100", "B-2611C", "Zone-C / R-04", "Issued in 4 Bags"]
+      ["1", "RM-101", "Acetic Acid Glacial", "Kg", "150", "150", "B-2605", "15-08-2027", "RM-C-R02", "Oldest Expiry First"],
+      ["2", "RM-104", "Sodium Hydroxide Flakes", "Kg", "100", "100", "B-2611C", "15-10-2028", "RM-C-R04", "4 Bags × 25 Kg"]
+    ]
+  },
+  gatepass: {
+    title: "STORE GATE PASS (RETURNABLE / NON-RETURNABLE)",
+    subtitle: "Authorized Outward Material Movement & Security Verification Pass",
+    filename: "Store_Gate_Pass",
+    meta: [
+      { label: "Gate Pass No:", value: "GP-2026-0719" },
+      { label: "Date & Time:", value: "27-11-2026 | 03:30 PM" },
+      { label: "Pass Type:", value: "Returnable (RGP)" },
+      { label: "Carrier / Vehicle No:", value: "Dhaka Metro-Ta-14-5521" },
+      { label: "Receiver / Vendor:", value: "Metro Engineering Works" },
+      { label: "Expected Return Date:", value: "04-12-2026" }
+    ],
+    headers: ["SL", "Item Code", "Material / Equipment Description", "Unit", "Quantity", "Serial / Asset No", "Purpose of Movement", "Remarks"],
+    rows: [
+      ["1", "ENG-509", "Centrifugal Pump Motor (5 HP)", "Set", "1", "MTR-99210", "Bearing & Rewinding Repair", "Must return within 7 days"],
+      ["2", "CYL-04", "Empty Nitrogen Gas Cylinder", "Pcs", "2", "N2-441, N2-442", "Refilling at Supplier Plant", "Returnable Empty Cylinder"]
     ]
   },
   stockreport: {
     title: "MONTHLY STOCK SUMMARY & VALUATION REPORT",
-    subtitle: "Inventory Movement, Closing Balance & Re-order Alert Sheet",
-    filename: "Monthly_Stock_Report",
+    subtitle: "Inventory Movement, Weighted Average Valuation & Re-order Alert Sheet",
+    filename: "Monthly_Stock_Valuation_Report",
     meta: [
-      { label: "Report Month:", value: "November 2026" },
-      { label: "Store Category:", value: "Raw Material & Chemical Store" },
-      { label: "Prepared Date:", value: "27-11-2026" },
+      { label: "Report Period:", value: "01-11-2026 to 30-11-2026" },
+      { label: "Store Category:", value: "Raw Material & Packaging Store" },
+      { label: "Valuation Method:", value: "Weighted Average Cost" },
       { label: "Currency:", value: "BDT (৳)" }
     ],
-    headers: ["SL", "Item Code", "Item Description", "Unit", "Opening", "Received", "Issued", "Closing Stock", "Unit Rate", "Total Value", "Status"],
+    headers: ["SL", "Item Code", "Item Description", "Unit", "Opening", "Received", "Issued", "Closing Stock", "Unit Rate", "Total Value", "ROL", "Stock Status"],
     rows: [
-      ["1", "RM-101", "Acetic Acid Glacial", "Kg", "600", "1000", "250", "1350", "145", "195750", "Normal"],
-      ["2", "RM-104", "Sodium Hydroxide Flakes", "Kg", "400", "500", "650", "250", "110", "27500", "Re-order Alert"],
-      ["3", "PK-202", "HDPE Jerrycan 30L", "Pcs", "120", "198", "150", "168", "320", "53760", "Normal"]
+      ["1", "RM-101", "Acetic Acid Glacial", "Kg", "600", "1000", "250", "1350", "145", "195750", "500", "Healthy"],
+      ["2", "RM-104", "Sodium Hydroxide Flakes", "Kg", "400", "500", "650", "250", "110", "27500", "500", "Re-order Alert"],
+      ["3", "PK-202", "HDPE Jerrycan 30L", "Pcs", "120", "198", "150", "168", "320", "53760", "150", "Near ROL"]
+    ]
+  },
+  audit: {
+    title: "PHYSICAL STOCK AUDIT & VARIANCE RECONCILIATION",
+    subtitle: "Periodic / Cycle Count Verification & Discrepancy Analysis Report",
+    filename: "Stock_Audit_Reconciliation",
+    meta: [
+      { label: "Audit Ref No:", value: "AUD-2026-NOV" },
+      { label: "Audit Date:", value: "30-11-2026" },
+      { label: "Cut-off Time:", value: "04:00 PM" },
+      { label: "Audit Team:", value: "Internal Audit + Accounts + Store" }
+    ],
+    headers: ["SL", "Item Code", "Item Description", "Unit", "Book / ERP Stock", "Physical Count", "Variance (+ / -)", "Unit Rate", "Variance Value", "Root Cause & Action"],
+    rows: [
+      ["1", "RM-101", "Acetic Acid Glacial", "Kg", "1350", "1350", "0", "145", "0", "100% Matched"],
+      ["2", "RM-104", "Sodium Hydroxide Flakes", "Kg", "250", "248", "-2", "110", "-220", "Moisture/Handling Loss; Adjusted"],
+      ["3", "PK-202", "HDPE Jerrycan 30L", "Pcs", "168", "168", "0", "320", "0", "100% Matched"]
+    ]
+  },
+  chemlog: {
+    title: "CHEMICAL STORE TEMPERATURE, HUMIDITY & SAFETY LOG",
+    subtitle: "Daily Environmental Monitoring & Hazard Inspection Checklist",
+    filename: "Chemical_Store_Safety_Log",
+    meta: [
+      { label: "Zone / Room:", value: "Hazardous & Chemical Store-01" },
+      { label: "Month / Year:", value: "November 2026" },
+      { label: "Allowed Temp Range:", value: "15°C – 28°C" },
+      { label: "Allowed Humidity (% RH):", value: "40% – 65% RH" }
+    ],
+    headers: ["Date", "Morning Temp (°C)", "Morning RH (%)", "Evening Temp (°C)", "Evening RH (%)", "Spill / Leak Check", "Extinguisher & Eye Wash", "Checked By"],
+    rows: [
+      ["25-11-2026", "23.5", "54%", "25.0", "56%", "No Leak / Dry", "OK / Gauge Green", "M. Ibrahim"],
+      ["26-11-2026", "24.0", "55%", "25.8", "58%", "No Leak / Dry", "OK / Gauge Green", "M. Ibrahim"],
+      ["27-11-2026", "23.2", "52%", "24.6", "55%", "No Leak / Dry", "OK / Gauge Green", "M. Ibrahim"]
     ]
   }
 };
 
 // ==========================================
-// 3. STATE MANAGEMENT & RENDERING ENGINE
+// 3. STATE MANAGEMENT & NAVIGATION ENGINE
 // ==========================================
 let activeMainId = "home";
 let activeSubId = null;
@@ -1439,7 +1393,16 @@ function renderContent() {
   const subTab = mainTab.subTabs.find(s => s.id === activeSubId);
   const upTab = subTab.upTabs.find(u => u.id === activeUpId);
 
-  let html = `
+  let innerBody = "";
+  if (upTab.isTemplate) {
+    innerBody = renderTemplateWorkspace(upTab.templateKey);
+  } else if (upTab.isCalculator) {
+    innerBody = renderCalculatorWorkspace();
+  } else {
+    innerBody = upTab.html;
+  }
+
+  mainArea.innerHTML = `
     <div class="sub-tabs-bar">
       ${mainTab.subTabs.map(s => `
         <button class="sub-tab-btn ${s.id === activeSubId ? 'active' : ''}" onclick="selectSubTab('${s.id}')">
@@ -1457,11 +1420,9 @@ function renderContent() {
     </div>
 
     <div class="card">
-      ${upTab.isTemplate ? renderTemplateWorkspace(upTab.templateKey) : upTab.html}
+      ${innerBody}
     </div>
   `;
-
-  mainArea.innerHTML = html;
 }
 
 // ==========================================
@@ -1470,86 +1431,86 @@ function renderContent() {
 function renderHomePage() {
   return `
     <div class="card" style="background: linear-gradient(135deg, #ffffff, #f0f7ff);">
-      <h2>স্টোর ডিপার্টমেন্ট নলেজ পোর্টালে স্বাগতম</h2>
-      <p>যেকোনো ম্যানুফ্যাকচারিং ইন্ডাস্ট্রি, কেমিক্যাল প্ল্যান্ট বা কর্পোরেট প্রতিষ্ঠানে <strong>Store Department</strong> হলো সাপ্লাই চেইনের প্রাণকেন্দ্র। এই পোর্টালে আপনি স্টোরের পদবি কাঠামো, দৈনন্দিন অপারেশন, FIFO/FEFO ইনভেন্টরি মেথড, কেমিক্যাল সেফটি এবং বাস্তব রিপোর্ট ফরম্যাট (যা সরাসরি এডিট করে <strong>PDF</strong> ও <strong>Excel (.xlsx)</strong> ফরম্যাটে সেভ করা যায়) অনুশীলন করতে পারবেন।</p>
+      <h2>ইন্ডাস্ট্রিয়াল স্টোর ও ইনভেন্টরি ম্যানেজমেন্ট নলেজ পোর্টাল</h2>
+      <p>একটি ম্যানুফ্যাকচারিং প্ল্যান্ট বা ইন্ডাস্ট্রিতে <strong>Store Department</strong> হলো কাঁচামাল, স্পেয়ার পার্টস, কেমিক্যাল ও উৎপাদিত পণ্যের কেন্দ্রীয় নিয়ন্ত্রণ কক্ষ। এই পোর্টালে স্টোরের পদবি কাঠামো, <strong>Inbound-to-Outbound SOP</strong>, <strong>ABC-VED-FSN</strong> মডেল, <strong>Store KPIs</strong>, লাইভ ইনভেন্টরি ক্যালকুলেটর এবং <strong>৮টি প্র্যাকটিক্যাল রিপোর্ট ফরম্যাট (PDF ও Excel `.xlsx` এক্সপোর্টসহ)</strong> একত্রে সাজানো হয়েছে।</p>
 
-      <h3>স্টোর অপারেশন ওয়ার্কফ্লো (End-to-End Material Flow)</h3>
+      <h3>স্টোর অপারেশন ওয়ার্কফ্লো (End-to-End Material & Document Flow)</h3>
       <div class="flowchart">
-        <div class="flow-step">১. Purchase Order (PO)</div>
+        <div class="flow-step">১. Purchase Requisition (PR)</div>
         <div class="flow-arrow">➔</div>
-        <div class="flow-step">২. Gate Entry & Unloading</div>
+        <div class="flow-step">২. PO & Gate Entry</div>
         <div class="flow-arrow">➔</div>
-        <div class="flow-step">৩. QC Inspection</div>
+        <div class="flow-step">৩. Quarantine & QC Pass</div>
         <div class="flow-arrow">➔</div>
         <div class="flow-step">৪. GRN & BIN Card</div>
         <div class="flow-arrow">➔</div>
-        <div class="flow-step">৫. Rack Storage (FIFO/FEFO)</div>
+        <div class="flow-step">৫. Slotting (FIFO/FEFO)</div>
         <div class="flow-arrow">➔</div>
-        <div class="flow-step">৬. Requisition & Issue</div>
+        <div class="flow-step">৬. Issue / Gate Pass & Audit</div>
       </div>
 
-      <h3>দ্রুত নেভিগেশন কার্ড (যেকোনো বিভাগে ক্লিক করুন)</h3>
+      <h3>পোর্টালের মূল সেকশনসমূহ (যেকোনো কার্ডে ক্লিক করুন)</h3>
       <div class="grid-cards">
         <div class="stat-card" onclick="selectMainTab('roles')">
           <h4>২. পদবি ও দায়িত্ব (Hierarchy)</h4>
-          <p>Store Manager থেকে শুরু করে Executive, Store Keeper ও Helper-দের সুনির্দিষ্ট কাজ ও স্কিল।</p>
+          <p>Store Manager, Executive, Store Keeper ও Support Staff-দের কৌশলগত ও দৈনন্দিন দায়িত্ব।</p>
         </div>
         <div class="stat-card" onclick="selectMainTab('operations')">
-          <h4>৩. দৈনন্দিন কার্যক্রম (Operations)</h4>
-          <p>Receiving, QC Quarantine, Rack Binning, Issuing, Gate Pass এবং Physical Stock Audit।</p>
+          <h4>৩. Store Operations & SOP</h4>
+          <p>Three-Way Matching, QC Quarantine, Location Coding, 5S, Picking, Gate Pass ও KPI।</p>
         </div>
         <div class="stat-card" onclick="selectMainTab('inventory')">
-          <h4>৪. ইনভেন্টরি ও হিসাব (Methods)</h4>
-          <p>FIFO, FEFO, LIFO তুলনা, Re-order Level, Safety Stock এবং BIN Card vs Ledger।</p>
+          <h4>৪. Inventory Models & ক্যালকুলেটর</h4>
+          <p>ABC, VED, FSN অ্যানালাইসিস, FIFO/FEFO/WAC এবং লাইভ ROL, Safety Stock ও EOQ ক্যালকুলেটর।</p>
         </div>
         <div class="stat-card" onclick="selectMainTab('documents')">
-          <h4>৫. প্র্যাকটিস রিপোর্ট (PDF ও XLSX)</h4>
-          <p>GRN, BIN Card, Requisition এবং Stock Report এডিট করে সরাসরি PDF ও Excel ডাউনলোড করুন।</p>
+          <h4>৫. ৮টি প্র্যাকটিস রিপোর্ট (PDF ও XLSX)</h4>
+          <p>GRN, PR, BIN Card, Requisition, Gate Pass, Stock Valuation, Audit ও Chemical Logbook।</p>
         </div>
         <div class="stat-card" onclick="selectMainTab('safety')">
-          <h4>৬. স্টোরের ধরন ও সেফটি</h4>
-          <p>RM, FG, Engineering এবং Chemical Store-এর নিরাপত্তা, MSDS, PPE ও Spill নিয়ন্ত্রণ।</p>
+          <h4>৬. Store Types & Chemical Safety</h4>
+          <p>RM, FG, Engineering স্টোর এবং Chemical Compatibility Matrix, Spill Pallet, MSDS ও PPE।</p>
         </div>
       </div>
     </div>
 
     <div class="card">
-      <h2>গুরুত্বপূর্ণ স্টোর পরিভাষা (Quick Glossary)</h2>
+      <h2>গুরুত্বপূর্ণ সাপ্লাই চেইন ও স্টোর পরিভাষা (Quick Glossary)</h2>
       <div class="glossary-grid">
-        <div class="glossary-item"><strong>GRN (Goods Received Note):</strong><br/>QC পাশ হওয়ার পর মালামাল বুঝে পাওয়ার অফিসিয়াল রসিদ।</div>
-        <div class="glossary-item"><strong>BIN Card:</strong><br/>প্রতিটি র‍্যাকে ঝুলানো কার্ড, যেখানে জমা, খরচ ও ব্যালেন্স লেখা থাকে।</div>
-        <div class="glossary-item"><strong>FEFO (First-Expired, First-Out):</strong><br/>যে পণ্যের মেয়াদ আগে শেষ হবে তা আগে ইস্যু করার পদ্ধতি।</div>
-        <div class="glossary-item"><strong>Lead Time:</strong><br/>অর্ডার দেওয়ার পর থেকে মাল স্টোরে পৌঁছানো পর্যন্ত মোট সময়।</div>
-        <div class="glossary-item"><strong>Safety Stock:</strong><br/>জরুরি পরিস্থিতির জন্য সর্বনিম্ন সংরক্ষিত বাফার মজুদ।</div>
-        <div class="glossary-item"><strong>Quarantine Zone:</strong><br/>নতুন আসা মাল QC টেস্ট শেষ না হওয়া পর্যন্ত আলাদা রাখার স্থান।</div>
+        <div class="glossary-item"><strong>Three-Way Matching:</strong><br/>PO, Supplier Challan এবং GRN/QC রিপোর্ট মিলিয়ে বিল অনুমোদনের প্রক্রিয়া।</div>
+        <div class="glossary-item"><strong>Quarantine Zone:</strong><br/>নতুন আসা মাল QC ল্যাব টেস্ট শেষ না হওয়া পর্যন্ত আলাদা রাখার সংরক্ষিত স্থান।</div>
+        <div class="glossary-item"><strong>FEFO (First-Expired, First-Out):</strong><br/>যে ব্যাচের মেয়াদ আগে শেষ হবে তা আগে ইস্যু করার বাধ্যতামূলক নিয়ম।</div>
+        <div class="glossary-item"><strong>EOQ (Economic Order Quantity):</strong><br/>অর্ডারিং ও হোল্ডিং খরচ সর্বনিম্ন রেখে একবারে কতটুকু মাল অর্ডার করা লাভজনক তার হিসাব।</div>
+        <div class="glossary-item"><strong>RGP vs NRGP:</strong><br/>মেরামত বা রিফিলের জন্য ফেরতযোগ্য গেট পাস (RGP) এবং স্থায়ী ডেলিভারির গেট পাস (NRGP)।</div>
+        <div class="glossary-item"><strong>Cycle Counting:</strong><br/>পুরো স্টোর বন্ধ না রেখে প্রতিদিন নির্দিষ্ট সংখ্যক আইটেম গণনা করে অডিট করা।</div>
       </div>
     </div>
 
     <div class="card">
-      <h2>সেলফ-চেক কুইজ (নিজের জ্ঞান যাচাই করুন)</h2>
+      <h2>সেলফ-চেক কুইজ (নিজের দক্ষতা যাচাই করুন)</h2>
       <div class="quiz-box">
         <div class="quiz-q">
-          <p><strong>প্রশ্ন ১: কেমিক্যাল ও ফার্মাসিউটিক্যালস স্টোরে কোন ইস্যু পদ্ধতিটি সবচেয়ে জরুরি?</strong></p>
+          <p><strong>প্রশ্ন ১: কেমিক্যাল স্টোরে লিকুইড ড্রামের নিচে Spill Pallet ব্যবহারের মূল উদ্দেশ্য কী?</strong></p>
           <div class="quiz-options">
-            <label><input type="radio" name="q1" value="a"> LIFO (Last-In, First-Out)</label>
-            <label><input type="radio" name="q1" value="b"> FEFO (First-Expired, First-Out)</label>
-            <label><input type="radio" name="q1" value="c"> Random Issue</label>
+            <label><input type="radio" name="q1" value="a"> ড্রামের ওজন কমানো</label>
+            <label><input type="radio" name="q1" value="b"> ড্রাম লিক হলে কেমিক্যাল যেন মেঝেতে ও ড্রেনে ছড়িয়ে না পড়ে (Secondary Containment)</label>
+            <label><input type="radio" name="q1" value="c"> শুধু সুন্দর দেখানোর জন্য</label>
           </div>
         </div>
         <div class="quiz-q">
-          <p><strong>প্রশ্ন ২: নতুন আসা কাঁচামাল QC পরীক্ষার আগে কোথায় রাখা উচিত?</strong></p>
+          <p><strong>প্রশ্ন ২: VED Analysis অনুযায়ী কোন ধরনের স্পেয়ার পার্টস না থাকলে পুরো প্ল্যান্টের উৎপাদন বন্ধ হয়ে যায়?</strong></p>
           <div class="quiz-options">
-            <label><input type="radio" name="q2" value="a"> সরাসরি মেইন প্রোডাকশন র‍্যাকে</label>
-            <label><input type="radio" name="q2" value="b"> Quarantine / Holding Area-তে</label>
-            <label><input type="radio" name="q2" value="c"> ফিনিশড গুডস স্টোরে</label>
+            <label><input type="radio" name="q2" value="a"> Desirable (D)</label>
+            <label><input type="radio" name="q2" value="b"> Essential (E)</label>
+            <label><input type="radio" name="q2" value="c"> Vital (V)</label>
           </div>
         </div>
         <div class="quiz-q" style="border:none; margin-bottom:0;">
-          <p><strong>প্রশ্ন ৩: কোন ডকুমেন্টে পণ্যের পরিমাণের পাশাপাশি আর্থিক মূল্য (Value) লেখা থাকে?</strong></p>
+          <p><strong>প্রশ্ন ৩: মেরামতের জন্য একটি মোটর ফ্যাক্টরির বাইরে পাঠাতে কোন গেট পাস ইস্যু করতে হবে?</strong></p>
           <div class="quiz-options">
-            <label><input type="radio" name="q3" value="a"> BIN Card</label>
-            <label><input type="radio" name="q3" value="b"> Gate Pass</label>
-            <label><input type="radio" name="q3" value="c"> Stock Register / Store Ledger</label>
+            <label><input type="radio" name="q3" value="a"> Returnable Gate Pass (RGP)</label>
+            <label><input type="radio" name="q3" value="b"> Non-Returnable Gate Pass (NRGP)</label>
+            <label><input type="radio" name="q3" value="c"> BIN Card</label>
           </div>
         </div>
         <button class="btn btn-add" style="margin-top:0.75rem;" onclick="checkQuiz()">ফলাফল যাচাই করুন</button>
@@ -1565,22 +1526,103 @@ function checkQuiz() {
   const q3 = document.querySelector('input[name="q3"]:checked')?.value;
   let score = 0;
   if (q1 === "b") score++;
-  if (q2 === "b") score++;
-  if (q3 === "c") score++;
+  if (q2 === "c") score++;
+  if (q3 === "a") score++;
   const res = document.getElementById("quizResult");
   res.style.color = score === 3 ? "#15803d" : "#0f4c81";
-  res.textContent = `আপনার স্কোর: ৩ এর মধ্যে ${score} টি সঠিক হয়েছে! (সঠিক উত্তর: ১-FEFO, ২-Quarantine Area, ৩-Stock Register)`;
+  res.textContent = `আপনার স্কোর: ৩ এর মধ্যে ${score} টি সঠিক হয়েছে! (সঠিক উত্তর: ১-Secondary Containment, ২-Vital, ৩-RGP)`;
 }
 
 // ==========================================
-// 5. INTERACTIVE TEMPLATE WORKSPACE + PDF & XLSX EXPORT
+// 5. LIVE INVENTORY CALCULATORS (ROL, SAFETY STOCK, EOQ)
+// ==========================================
+function renderCalculatorWorkspace() {
+  return `
+    <h2>লাইভ ইনভেন্টরি কন্ট্রোল ক্যালকুলেটর</h2>
+    <p>আপনার প্ল্যান্ট বা স্টোরের বাস্তব সংখ্যা বসিয়ে তাৎক্ষণিক <strong>Safety Stock</strong>, <strong>Re-order Level (ROL)</strong> এবং <strong>EOQ</strong> হিসাব করুন:</p>
+
+    <div class="calc-grid">
+      <div class="calc-card">
+        <h4>১. Safety Stock & Re-order Level (ROL)</h4>
+        <div class="form-group">
+          <label>সর্বোচ্চ দৈনিক ব্যবহার (Max Daily Usage):</label>
+          <input type="number" id="maxUsage" value="60" />
+        </div>
+        <div class="form-group">
+          <label>গড় দৈনিক ব্যবহার (Average Daily Usage):</label>
+          <input type="number" id="avgUsage" value="40" />
+        </div>
+        <div class="form-group">
+          <label>সর্বোচ্চ লিড টাইম — দিন (Max Lead Time):</label>
+          <input type="number" id="maxLead" value="10" />
+        </div>
+        <div class="form-group">
+          <label>গড় লিড টাইম — দিন (Average Lead Time):</label>
+          <input type="number" id="avgLead" value="7" />
+        </div>
+        <button class="btn btn-add" onclick="calcROL()">হিসাব করুন</button>
+        <div class="calc-output" id="rolResult">
+          Safety Stock: 320 ইউনিট | Re-order Level (ROL): 920 ইউনিট
+        </div>
+      </div>
+
+      <div class="calc-card">
+        <h4>২. EOQ (Economic Order Quantity)</h4>
+        <div class="form-group">
+          <label>বাৎসরিক মোট চাহিদা (Annual Demand - D):</label>
+          <input type="number" id="annualDemand" value="12000" />
+        </div>
+        <div class="form-group">
+          <label>প্রতি অর্ডারের খরচ (Ordering Cost per Order - S):</label>
+          <input type="number" id="orderCost" value="1500" />
+        </div>
+        <div class="form-group">
+          <label>প্রতি ইউনিট বাৎসরিক সংরক্ষণ খরচ (Holding Cost - H):</label>
+          <input type="number" id="holdingCost" value="25" />
+        </div>
+        <button class="btn btn-add" onclick="calcEOQ()">EOQ হিসাব করুন</button>
+        <div class="calc-output" id="eoqResult">
+          আদর্শ অর্ডার পরিমাণ (EOQ): 1,200 ইউনিট | বছরে অর্ডার সংখ্যা: 10 বার
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function calcROL() {
+  const maxU = parseFloat(document.getElementById("maxUsage").value) || 0;
+  const avgU = parseFloat(document.getElementById("avgUsage").value) || 0;
+  const maxL = parseFloat(document.getElementById("maxLead").value) || 0;
+  const avgL = parseFloat(document.getElementById("avgLead").value) || 0;
+
+  const safetyStock = Math.max(0, (maxU * maxL) - (avgU * avgL));
+  const rol = (maxU * maxL) + safetyStock;
+
+  document.getElementById("rolResult").innerHTML =
+    `Safety Stock: ${safetyStock.toLocaleString()} ইউনিট<br/>Re-order Level (ROL): ${rol.toLocaleString()} ইউনিট`;
+}
+
+function calcEOQ() {
+  const D = parseFloat(document.getElementById("annualDemand").value) || 0;
+  const S = parseFloat(document.getElementById("orderCost").value) || 0;
+  const H = parseFloat(document.getElementById("holdingCost").value) || 1;
+
+  const eoq = Math.round(Math.sqrt((2 * D * S) / H));
+  const ordersPerYear = eoq > 0 ? (D / eoq).toFixed(1) : 0;
+
+  document.getElementById("eoqResult").innerHTML =
+    `আদর্শ অর্ডার পরিমাণ (EOQ): ${eoq.toLocaleString()} ইউনিট<br/>বছরে অর্ডার দিতে হবে: প্রায় ${ordersPerYear} বার`;
+}
+
+// ==========================================
+// 6. INTERACTIVE REPORT TEMPLATES + PDF & XLSX EXPORT
 // ==========================================
 function renderTemplateWorkspace(key) {
   const tpl = reportTemplates[key];
   return `
     <div class="template-toolbar">
       <div>
-        <strong>প্র্যাকটিস রিপোর্ট ওয়ার্কস্পেস:</strong> নিচের টেবিলের যেকোনো ঘরে ক্লিক করে ডেটা এডিট করুন, নতুন রো যোগ করুন এবং <strong>PDF</strong> বা <strong>Excel (.xlsx)</strong> হিসেবে ডাউনলোড করুন।
+        <strong>লাইভ প্র্যাকটিস টেমপ্লেট:</strong> নিচের যেকোনো ঘরে ক্লিক করে ডেটা এডিট করুন, নতুন সারি যোগ করুন এবং <strong>PDF</strong> বা <strong>Excel (.xlsx)</strong> হিসেবে সেভ করুন।
       </div>
       <div class="btn-group">
         <button class="btn btn-add" onclick="addTemplateRow('${key}')">+ নতুন রো যোগ করুন</button>
@@ -1597,8 +1639,8 @@ function renderTemplateWorkspace(key) {
           <p style="font-size:0.88rem; color:#475569;">${tpl.subtitle}</p>
         </div>
         <div style="text-align:right; font-size:0.85rem;">
-          <strong>Company / Plant:</strong> <span contenteditable="true" style="border-bottom:1px dashed #64748b; padding:0 4px;">Your Industry / Factory Name</span><br/>
-          <strong>Location:</strong> <span contenteditable="true" style="border-bottom:1px dashed #64748b; padding:0 4px;">Store Dept, Factory Premises</span>
+          <strong>Organization:</strong> <span contenteditable="true" style="border-bottom:1px dashed #64748b; padding:0 4px;">Your Industry / Factory Name</span><br/>
+          <strong>Department:</strong> <span contenteditable="true" style="border-bottom:1px dashed #64748b; padding:0 4px;">Central Store & Warehouse</span>
         </div>
       </div>
 
@@ -1627,9 +1669,9 @@ function renderTemplateWorkspace(key) {
       </table>
 
       <div class="sign-row">
-        <div class="sign-box">Prepared By (Store Assistant / Keeper)</div>
-        <div class="sign-box">Checked By (Store Executive / QC)</div>
-        <div class="sign-box">Approved By (Store Manager)</div>
+        <div class="sign-box">Prepared By (Store Keeper / Assistant)</div>
+        <div class="sign-box">Verified By (Store Executive / QC / Audit)</div>
+        <div class="sign-box">Approved By (Store Manager / Plant Head)</div>
       </div>
     </div>
   `;
@@ -1649,12 +1691,11 @@ function addTemplateRow(key) {
   tbody.appendChild(tr);
 }
 
-// Export Current Editable Sheet to PDF
 function exportToPDF(key) {
   const tpl = reportTemplates[key];
   const element = document.getElementById("printableReportArea");
   const opt = {
-    margin: 0.4,
+    margin: 0.35,
     filename: `${tpl.filename}.pdf`,
     image: { type: 'jpeg', quality: 0.98 },
     html2canvas: { scale: 2, useCORS: true },
@@ -1663,13 +1704,11 @@ function exportToPDF(key) {
   html2pdf().set(opt).from(element).save();
 }
 
-// Export Current Editable Sheet + Metadata to Real XLSX
 function exportToXLSX(key) {
   const tpl = reportTemplates[key];
   const wb = XLSX.utils.book_new();
   const wsData = [];
 
-  // Title & Metadata rows
   wsData.push([tpl.title]);
   wsData.push([tpl.subtitle]);
   wsData.push([]);
@@ -1683,12 +1722,10 @@ function exportToXLSX(key) {
 
   wsData.push([]);
 
-  // Table Headers
   const table = document.getElementById("editableDocTable");
   const headers = Array.from(table.querySelectorAll("thead th")).map(th => th.textContent.trim());
   wsData.push(headers);
 
-  // Table Body Rows
   const rows = table.querySelectorAll("tbody tr");
   rows.forEach(tr => {
     const rowVals = Array.from(tr.querySelectorAll("td")).map(td => {
@@ -1699,7 +1736,7 @@ function exportToXLSX(key) {
   });
 
   wsData.push([]);
-  wsData.push(["Prepared By:", "", "Checked By:", "", "Approved By:"]);
+  wsData.push(["Prepared By:", "", "Verified By:", "", "Approved By:"]);
 
   const ws = XLSX.utils.aoa_to_sheet(wsData);
   ws['!cols'] = headers.map(() => ({ wch: 18 }));
@@ -1708,18 +1745,17 @@ function exportToXLSX(key) {
 }
 
 // ==========================================
-// 6. GLOBAL INSTANT SEARCH ENGINE
+// 7. GLOBAL SEARCH ENGINE
 // ==========================================
 function setupSearch() {
   const input = document.getElementById("globalSearch");
   const dropdown = document.getElementById("searchDropdown");
 
-  // Build search index from all tabs
   const searchIndex = [];
   portalData.forEach(m => {
     m.subTabs.forEach(s => {
       s.upTabs.forEach(u => {
-        const plainText = u.html ? u.html.replace(/<[^>]*>/g, " ") : "Interactive Report Template PDF Excel";
+        const plainText = u.html ? u.html.replace(/<[^>]*>/g, " ") : "Template Calculator PDF Excel Report";
         searchIndex.push({
           mainId: m.id,
           subId: s.id,
@@ -1738,7 +1774,7 @@ function setupSearch() {
       dropdown.style.display = "none";
       return;
     }
-    const matches = searchIndex.filter(item => item.content.includes(q)).slice(0, 8);
+    const matches = searchIndex.filter(item => item.content.includes(q)).slice(0, 10);
     if (matches.length === 0) {
       dropdown.innerHTML = `<div class="search-result-item"><span>কোনো ফলাফল পাওয়া যায়নি</span></div>`;
     } else {
@@ -1769,7 +1805,6 @@ function navigateSearch(mainId, subId, upId) {
   renderContent();
 }
 
-// Start App
 init();
 </script>
 </body>
